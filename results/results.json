@@ -1,0 +1,3447 @@
+{
+ "meta": {
+  "generated": "2026-11-19",
+  "python": "3.13.18",
+  "rdflib": "7.6.0",
+  "owlrl": "7.6.2",
+  "machine": "Linux x86_64",
+  "quick": false,
+  "triples": 8883,
+  "llm": {
+   "configured": false
+  }
+ },
+ "e1": {
+  "test_size": 150,
+  "dev_size": 90,
+  "per_type": 10,
+  "strategies": [
+   {
+    "name": "rules",
+    "label": "Cue rules",
+    "ms_per_question": 0.042,
+    "accuracy": 0.68,
+    "correct": 102,
+    "n": 150,
+    "ci": [
+     0.6016545135045653,
+     0.7493558764029761
+    ],
+    "macro_f1": 0.7616666666666667,
+    "answered": 117,
+    "per_type": {
+     "case_based": {
+      "precision": 0.7,
+      "recall": 0.7,
+      "f1": 0.7,
+      "support": 10
+     },
+     "contextual": {
+      "precision": 0.833,
+      "recall": 0.5,
+      "f1": 0.625,
+      "support": 10
+     },
+     "contrastive": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.667,
+      "support": 10
+     },
+     "counterfactual": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.947,
+      "support": 10
+     },
+     "everyday": {
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "support": 10
+     },
+     "scientific": {
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1": 0.824,
+      "support": 10
+     },
+     "simulation_based": {
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1": 0.824,
+      "support": 10
+     },
+     "statistical": {
+      "precision": 0.778,
+      "recall": 0.7,
+      "f1": 0.737,
+      "support": 10
+     },
+     "trace_based": {
+      "precision": 0.857,
+      "recall": 0.6,
+      "f1": 0.706,
+      "support": 10
+     },
+     "data": {
+      "precision": 0.727,
+      "recall": 0.8,
+      "f1": 0.762,
+      "support": 10
+     },
+     "rationale": {
+      "precision": 0.636,
+      "recall": 0.7,
+      "f1": 0.667,
+      "support": 10
+     },
+     "safety_performance": {
+      "precision": 1.0,
+      "recall": 0.5,
+      "f1": 0.667,
+      "support": 10
+     },
+     "impact": {
+      "precision": 0.875,
+      "recall": 0.7,
+      "f1": 0.778,
+      "support": 10
+     },
+     "fairness": {
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1": 0.824,
+      "support": 10
+     },
+     "responsibility": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.947,
+      "support": 10
+     }
+    },
+    "confusion": [
+     [
+      7,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      1,
+      0,
+      5,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      7,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9
+     ]
+    ],
+    "dev_accuracy": 0.9888888888888889,
+    "dev_note": "resubstitution"
+   },
+   {
+    "name": "eo-sim",
+    "label": "Similarity to EO text only",
+    "ms_per_question": 0.057,
+    "accuracy": 0.32666666666666666,
+    "correct": 49,
+    "n": 150,
+    "ci": [
+     0.2567570339087464,
+     0.40523296099510275
+    ],
+    "macro_f1": 0.33766666666666667,
+    "answered": 147,
+    "per_type": {
+     "case_based": {
+      "precision": 0.4,
+      "recall": 0.2,
+      "f1": 0.267,
+      "support": 10
+     },
+     "contextual": {
+      "precision": 0.5,
+      "recall": 0.2,
+      "f1": 0.286,
+      "support": 10
+     },
+     "contrastive": {
+      "precision": 0.267,
+      "recall": 0.8,
+      "f1": 0.4,
+      "support": 10
+     },
+     "counterfactual": {
+      "precision": 0.208,
+      "recall": 0.5,
+      "f1": 0.294,
+      "support": 10
+     },
+     "everyday": {
+      "precision": 0.8,
+      "recall": 0.4,
+      "f1": 0.533,
+      "support": 10
+     },
+     "scientific": {
+      "precision": 1.0,
+      "recall": 0.1,
+      "f1": 0.182,
+      "support": 10
+     },
+     "simulation_based": {
+      "precision": 0.333,
+      "recall": 0.3,
+      "f1": 0.316,
+      "support": 10
+     },
+     "statistical": {
+      "precision": 0.308,
+      "recall": 0.4,
+      "f1": 0.348,
+      "support": 10
+     },
+     "trace_based": {
+      "precision": 0.5,
+      "recall": 0.2,
+      "f1": 0.286,
+      "support": 10
+     },
+     "data": {
+      "precision": 0.125,
+      "recall": 0.3,
+      "f1": 0.176,
+      "support": 10
+     },
+     "rationale": {
+      "precision": 0.8,
+      "recall": 0.4,
+      "f1": 0.533,
+      "support": 10
+     },
+     "safety_performance": {
+      "precision": 0.667,
+      "recall": 0.2,
+      "f1": 0.308,
+      "support": 10
+     },
+     "impact": {
+      "precision": 0.1,
+      "recall": 0.1,
+      "f1": 0.1,
+      "support": 10
+     },
+     "fairness": {
+      "precision": 0.5,
+      "recall": 0.2,
+      "f1": 0.286,
+      "support": 10
+     },
+     "responsibility": {
+      "precision": 1.0,
+      "recall": 0.6,
+      "f1": 0.75,
+      "support": 10
+     }
+    },
+    "confusion": [
+     [
+      2,
+      1,
+      2,
+      2,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      2,
+      1,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      8,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      5,
+      0,
+      0,
+      3,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      3,
+      0,
+      4,
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      2,
+      0,
+      0,
+      1,
+      0,
+      2,
+      0,
+      3,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      3,
+      0,
+      0,
+      3,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      4,
+      1,
+      0,
+      0,
+      0,
+      4,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      2,
+      0,
+      2,
+      3,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      1,
+      3,
+      0,
+      0,
+      2,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      4,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      4,
+      0,
+      2,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      2,
+      2,
+      1,
+      0,
+      0,
+      1,
+      0,
+      3,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      4,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      3,
+      2,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+     ]
+    ],
+    "dev_accuracy": 0.43333333333333335,
+    "dev_note": "resubstitution"
+   },
+   {
+    "name": "kb-sim",
+    "label": "Similarity to EO text + question bank",
+    "ms_per_question": 0.135,
+    "accuracy": 0.7333333333333333,
+    "correct": 110,
+    "n": 150,
+    "ci": [
+     0.6573840257093969,
+     0.7976294426892675
+    ],
+    "macro_f1": 0.7347333333333333,
+    "answered": 149,
+    "per_type": {
+     "case_based": {
+      "precision": 0.778,
+      "recall": 0.7,
+      "f1": 0.737,
+      "support": 10
+     },
+     "contextual": {
+      "precision": 0.643,
+      "recall": 0.9,
+      "f1": 0.75,
+      "support": 10
+     },
+     "contrastive": {
+      "precision": 0.714,
+      "recall": 1.0,
+      "f1": 0.833,
+      "support": 10
+     },
+     "counterfactual": {
+      "precision": 0.7,
+      "recall": 0.7,
+      "f1": 0.7,
+      "support": 10
+     },
+     "everyday": {
+      "precision": 0.875,
+      "recall": 0.7,
+      "f1": 0.778,
+      "support": 10
+     },
+     "scientific": {
+      "precision": 0.875,
+      "recall": 0.7,
+      "f1": 0.778,
+      "support": 10
+     },
+     "simulation_based": {
+      "precision": 0.75,
+      "recall": 0.9,
+      "f1": 0.818,
+      "support": 10
+     },
+     "statistical": {
+      "precision": 0.6,
+      "recall": 0.6,
+      "f1": 0.6,
+      "support": 10
+     },
+     "trace_based": {
+      "precision": 0.7,
+      "recall": 0.7,
+      "f1": 0.7,
+      "support": 10
+     },
+     "data": {
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.667,
+      "support": 10
+     },
+     "rationale": {
+      "precision": 0.538,
+      "recall": 0.7,
+      "f1": 0.609,
+      "support": 10
+     },
+     "safety_performance": {
+      "precision": 0.75,
+      "recall": 0.6,
+      "f1": 0.667,
+      "support": 10
+     },
+     "impact": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1": 0.9,
+      "support": 10
+     },
+     "fairness": {
+      "precision": 0.875,
+      "recall": 0.7,
+      "f1": 0.778,
+      "support": 10
+     },
+     "responsibility": {
+      "precision": 0.857,
+      "recall": 0.6,
+      "f1": 0.706,
+      "support": 10
+     }
+    },
+    "confusion": [
+     [
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      1,
+      0,
+      7,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      7,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      2,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      6,
+      0,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      1,
+      0,
+      7,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      6
+     ]
+    ],
+    "dev_accuracy": 0.4222222222222222,
+    "dev_note": "leave-one-out"
+   },
+   {
+    "name": "hybrid",
+    "label": "Hybrid: rules, then similarity",
+    "ms_per_question": 0.051,
+    "accuracy": 0.8,
+    "correct": 120,
+    "n": 150,
+    "ci": [
+     0.7288572445686363,
+     0.8561600719439326
+    ],
+    "macro_f1": 0.8056,
+    "answered": 149,
+    "per_type": {
+     "case_based": {
+      "precision": 0.727,
+      "recall": 0.8,
+      "f1": 0.762,
+      "support": 10
+     },
+     "contextual": {
+      "precision": 0.75,
+      "recall": 0.9,
+      "f1": 0.818,
+      "support": 10
+     },
+     "contrastive": {
+      "precision": 0.778,
+      "recall": 0.7,
+      "f1": 0.737,
+      "support": 10
+     },
+     "counterfactual": {
+      "precision": 0.818,
+      "recall": 0.9,
+      "f1": 0.857,
+      "support": 10
+     },
+     "everyday": {
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1": 0.824,
+      "support": 10
+     },
+     "scientific": {
+      "precision": 1.0,
+      "recall": 0.7,
+      "f1": 0.824,
+      "support": 10
+     },
+     "simulation_based": {
+      "precision": 0.818,
+      "recall": 0.9,
+      "f1": 0.857,
+      "support": 10
+     },
+     "statistical": {
+      "precision": 0.636,
+      "recall": 0.7,
+      "f1": 0.667,
+      "support": 10
+     },
+     "trace_based": {
+      "precision": 0.889,
+      "recall": 0.8,
+      "f1": 0.842,
+      "support": 10
+     },
+     "data": {
+      "precision": 0.727,
+      "recall": 0.8,
+      "f1": 0.762,
+      "support": 10
+     },
+     "rationale": {
+      "precision": 0.562,
+      "recall": 0.9,
+      "f1": 0.692,
+      "support": 10
+     },
+     "safety_performance": {
+      "precision": 0.857,
+      "recall": 0.6,
+      "f1": 0.706,
+      "support": 10
+     },
+     "impact": {
+      "precision": 0.9,
+      "recall": 0.9,
+      "f1": 0.9,
+      "support": 10
+     },
+     "fairness": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1": 0.889,
+      "support": 10
+     },
+     "responsibility": {
+      "precision": 1.0,
+      "recall": 0.9,
+      "f1": 0.947,
+      "support": 10
+     }
+    },
+    "confusion": [
+     [
+      8,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      3,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      1,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0,
+      1,
+      0,
+      7,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      2,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      7,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      9,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      1,
+      1,
+      0,
+      6,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      8,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      9
+     ]
+    ],
+    "dev_accuracy": null,
+    "dev_note": "not meaningful (dev questions are the fallback's prototypes)"
+   }
+  ],
+  "errors": {
+   "rules": [
+    {
+     "id": "T002",
+     "question": "Which earlier cases in your records resemble this patient most closely?",
+     "gold": "case_based",
+     "predicted": null
+    },
+    {
+     "id": "T005",
+     "question": "Are there precedents for giving this drug to someone with this profile?",
+     "gold": "case_based",
+     "predicted": null
+    },
+    {
+     "id": "T009",
+     "question": "Is there a patient in the cohort whose situation mirrors this one?",
+     "gold": "case_based",
+     "predicted": "contextual"
+    },
+    {
+     "id": "T014",
+     "question": "How did the fact that he lives alone affect what you proposed?",
+     "gold": "contextual",
+     "predicted": "impact"
+    },
+    {
+     "id": "T016",
+     "question": "What is it about this particular patient's background that matters here?",
+     "gold": "contextual",
+     "predicted": null
+    },
+    {
+     "id": "T017",
+     "question": "Did anything about the clinic setting or the patient's lifestyle influence the result?",
+     "gold": "contextual",
+     "predicted": null
+    },
+    {
+     "id": "T018",
+     "question": "Which non-clinical factors were considered for this patient?",
+     "gold": "contextual",
+     "predicted": null
+    },
+    {
+     "id": "T019",
+     "question": "How does the patient's age and daily routine change the picture?",
+     "gold": "contextual",
+     "predicted": null
+    },
+    {
+     "id": "T024",
+     "question": "What makes the GLP-1 receptor agonist a better pick than insulin here?",
+     "gold": "contrastive",
+     "predicted": null
+    },
+    {
+     "id": "T025",
+     "question": "Why was pioglitazone not chosen instead?",
+     "gold": "contrastive",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T026",
+     "question": "Why did you prefer empagliflozin to a DPP-4 inhibitor?",
+     "gold": "contrastive",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T027",
+     "question": "Why is metformin ranked below the SGLT2 inhibitor?",
+     "gold": "contrastive",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T028",
+     "question": "I would have gone with glimepiride - why did the system choose differently?",
+     "gold": "contrastive",
+     "predicted": null
+    },
+    {
+     "id": "T040",
+     "question": "What happens to the recommendation if albuminuria is absent?",
+     "gold": "counterfactual",
+     "predicted": null
+    },
+    {
+     "id": "T044",
+     "question": "What do experienced clinicians usually watch out for with this medicine?",
+     "gold": "everyday",
+     "predicted": null
+    },
+    {
+     "id": "T045",
+     "question": "Explain it to me like I'm not a doctor.",
+     "gold": "everyday",
+     "predicted": null
+    },
+    {
+     "id": "T049",
+     "question": "What common-sense reason is there for taking this pill?",
+     "gold": "everyday",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T050",
+     "question": "Any clinical pearls about using this drug?",
+     "gold": "everyday",
+     "predicted": null
+    },
+    {
+     "id": "T052",
+     "question": "Which clinical trials back the use of this drug in patients like this?",
+     "gold": "scientific",
+     "predicted": "case_based"
+    },
+    {
+     "id": "T055",
+     "question": "How does this medication work at the physiological level?",
+     "gold": "scientific",
+     "predicted": null
+    },
+    {
+     "id": "T056",
+     "question": "What does the literature say about this drug for heart failure?",
+     "gold": "scientific",
+     "predicted": null
+    },
+    {
+     "id": "T063",
+     "question": "Project the patient's kidney function over two years if we start this therapy.",
+     "gold": "simulation_based",
+     "predicted": null
+    },
+    {
+     "id": "T066",
+     "question": "Model what the next year looks like if we go ahead with this plan.",
+     "gold": "simulation_based",
+     "predicted": null
+    },
+    {
+     "id": "T069",
+     "question": "Can you play out the scenario of adopting this recommendation?",
+     "gold": "simulation_based",
+     "predicted": null
+    },
+    {
+     "id": "T078",
+     "question": "What share of the cohort was started on an SGLT2 inhibitor?",
+     "gold": "statistical",
+     "predicted": null
+    },
+    {
+     "id": "T079",
+     "question": "How frequent is it for patients like him to reach target on this drug?",
+     "gold": "statistical",
+     "predicted": "case_based"
+    },
+    {
+     "id": "T080",
+     "question": "What is the success rate among similar patients?",
+     "gold": "statistical",
+     "predicted": "case_based"
+    },
+    {
+     "id": "T084",
+     "question": "How did the system get from the patient data to this result?",
+     "gold": "trace_based",
+     "predicted": "data"
+    },
+    {
+     "id": "T085",
+     "question": "Show me the chain of inference behind this suggestion.",
+     "gold": "trace_based",
+     "predicted": null
+    },
+    {
+     "id": "T086",
+     "question": "Can I see the decision path that led here?",
+     "gold": "trace_based",
+     "predicted": null
+    },
+    {
+     "id": "T089",
+     "question": "How exactly was this recommendation computed?",
+     "gold": "trace_based",
+     "predicted": null
+    },
+    {
+     "id": "T098",
+     "question": "Did the system look at the eGFR and the HbA1c?",
+     "gold": "data",
+     "predicted": null
+    },
+    {
+     "id": "T100",
+     "question": "Which variables from the chart were considered?",
+     "gold": "data",
+     "predicted": null
+    },
+    {
+     "id": "T104",
+     "question": "What led you to propose this medication?",
+     "gold": "rationale",
+     "predicted": null
+    },
+    {
+     "id": "T108",
+     "question": "On what grounds was this drug suggested?",
+     "gold": "rationale",
+     "predicted": null
+    },
+    {
+     "id": "T110",
+     "question": "What was the reasoning that drove this decision?",
+     "gold": "rationale",
+     "predicted": null
+    },
+    {
+     "id": "T114",
+     "question": "What steps were taken to ensure the robustness of the system?",
+     "gold": "safety_performance",
+     "predicted": "trace_based"
+    },
+    {
+     "id": "T116",
+     "question": "How often is the system wrong?",
+     "gold": "safety_performance",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T117",
+     "question": "Can I trust the output of this system? What is its track record?",
+     "gold": "safety_performance",
+     "predicted": "data"
+    },
+    {
+     "id": "T118",
+     "question": "What were the plans for the system's development and quality assurance?",
+     "gold": "safety_performance",
+     "predicted": null
+    },
+    {
+     "id": "T120",
+     "question": "What is the error rate of this decision support tool?",
+     "gold": "safety_performance",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T127",
+     "question": "Will this drug cause weight gain or hypoglycemia?",
+     "gold": "impact",
+     "predicted": null
+    },
+    {
+     "id": "T128",
+     "question": "What downsides come with this therapy?",
+     "gold": "impact",
+     "predicted": null
+    },
+    {
+     "id": "T129",
+     "question": "What effects, good and bad, does this treatment have?",
+     "gold": "impact",
+     "predicted": null
+    },
+    {
+     "id": "T133",
+     "question": "Would a patient of a different ethnicity get the same advice?",
+     "gold": "fairness",
+     "predicted": null
+    },
+    {
+     "id": "T135",
+     "question": "Does the tool disadvantage older patients?",
+     "gold": "fairness",
+     "predicted": null
+    },
+    {
+     "id": "T139",
+     "question": "Could the data the system relies on be skewed towards certain populations?",
+     "gold": "fairness",
+     "predicted": "data"
+    },
+    {
+     "id": "T149",
+     "question": "Which person or team stands behind this software?",
+     "gold": "responsibility",
+     "predicted": null
+    }
+   ],
+   "eo-sim": [
+    {
+     "id": "T001",
+     "question": "Have you seen other patients like this one, and what was prescribed for them?",
+     "gold": "case_based",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T002",
+     "question": "Which earlier cases in your records resemble this patient most closely?",
+     "gold": "case_based",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T003",
+     "question": "Can you show me comparable patients who were started on the same medication?",
+     "gold": "case_based",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T005",
+     "question": "Are there precedents for giving this drug to someone with this profile?",
+     "gold": "case_based",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T006",
+     "question": "What happened with previous patients who looked like this one?",
+     "gold": "case_based",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T007",
+     "question": "Which past cases is this suggestion modelled on?",
+     "gold": "case_based",
+     "predicted": "contextual"
+    },
+    {
+     "id": "T008",
+     "question": "Give me examples of similar people who got this treatment.",
+     "gold": "case_based",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T009",
+     "question": "Is there a patient in the cohort whose situation mirrors this one?",
+     "gold": "case_based",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T012",
+     "question": "Did the patient's financial situation play a part in this choice?",
+     "gold": "contextual",
+     "predicted": "case_based"
+    },
+    {
+     "id": "T014",
+     "question": "How did the fact that he lives alone affect what you proposed?",
+     "gold": "contextual",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T015",
+     "question": "Was the patient's preference for tablets taken into account?",
+     "gold": "contextual",
+     "predicted": "trace_based"
+    },
+    {
+     "id": "T016",
+     "question": "What is it about this particular patient's background that matters here?",
+     "gold": "contextual",
+     "predicted": "data"
+    },
+    {
+     "id": "T017",
+     "question": "Did anything about the clinic setting or the patient's lifestyle influence the result?",
+     "gold": "contextual",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T018",
+     "question": "Which non-clinical factors were considered for this patient?",
+     "gold": "contextual",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T019",
+     "question": "How does the patient's age and daily routine change the picture?",
+     "gold": "contextual",
+     "predicted": "data"
+    },
+    {
+     "id": "T020",
+     "question": "What contextual details beyond the lab values fed into this recommendation?",
+     "gold": "contextual",
+     "predicted": "impact"
+    },
+    {
+     "id": "T024",
+     "question": "What makes the GLP-1 receptor agonist a better pick than insulin here?",
+     "gold": "contrastive",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T029",
+     "question": "How come insulin wasn't selected instead of this?",
+     "gold": "contrastive",
+     "predicted": "data"
+    },
+    {
+     "id": "T032",
+     "question": "Would the recommendation change if she did not have heart failure?",
+     "gold": "counterfactual",
+     "predicted": "simulation_based"
+    },
+    {
+     "id": "T033",
+     "question": "Suppose his HbA1c was 11% - what would you suggest then?",
+     "gold": "counterfactual",
+     "predicted": "simulation_based"
+    },
+    {
+     "id": "T036",
+     "question": "How would the advice differ had there been a history of pancreatitis?",
+     "gold": "counterfactual",
+     "predicted": "data"
+    },
+    {
+     "id": "T037",
+     "question": "What if cost were not a concern for this patient?",
+     "gold": "counterfactual",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T040",
+     "question": "What happens to the recommendation if albuminuria is absent?",
+     "gold": "counterfactual",
+     "predicted": "simulation_based"
+    },
+    {
+     "id": "T043",
+     "question": "In simple terms, why is this drug a sensible choice?",
+     "gold": "everyday",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T044",
+     "question": "What do experienced clinicians usually watch out for with this medicine?",
+     "gold": "everyday",
+     "predicted": "data"
+    },
+    {
+     "id": "T045",
+     "question": "Explain it to me like I'm not a doctor.",
+     "gold": "everyday",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T046",
+     "question": "Is there a rule of thumb for starting this treatment?",
+     "gold": "everyday",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T047",
+     "question": "What everyday advice goes along with this prescription?",
+     "gold": "everyday",
+     "predicted": "data"
+    },
+    {
+     "id": "T050",
+     "question": "Any clinical pearls about using this drug?",
+     "gold": "everyday",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T051",
+     "question": "What studies support this recommendation?",
+     "gold": "scientific",
+     "predicted": "impact"
+    },
+    {
+     "id": "T052",
+     "question": "Which clinical trials back the use of this drug in patients like this?",
+     "gold": "scientific",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T054",
+     "question": "Is there published evidence behind this choice?",
+     "gold": "scientific",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T055",
+     "question": "How does this medication work at the physiological level?",
+     "gold": "scientific",
+     "predicted": "data"
+    },
+    {
+     "id": "T056",
+     "question": "What does the literature say about this drug for heart failure?",
+     "gold": "scientific",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T057",
+     "question": "Which randomized trial showed a benefit for this class?",
+     "gold": "scientific",
+     "predicted": null
+    },
+    {
+     "id": "T058",
+     "question": "What is the mechanism of action that justifies this choice?",
+     "gold": "scientific",
+     "predicted": "data"
+    },
+    {
+     "id": "T059",
+     "question": "On what research is this guideline advice founded?",
+     "gold": "scientific",
+     "predicted": "data"
+    },
+    {
+     "id": "T060",
+     "question": "Can you cite the evidence for this treatment?",
+     "gold": "scientific",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T062",
+     "question": "Can you simulate how her HbA1c would evolve over the next six months on this drug?",
+     "gold": "simulation_based",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T063",
+     "question": "Project the patient's kidney function over two years if we start this therapy.",
+     "gold": "simulation_based",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T065",
+     "question": "Run a simulation of the outcome with and without the treatment.",
+     "gold": "simulation_based",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T066",
+     "question": "Model what the next year looks like if we go ahead with this plan.",
+     "gold": "simulation_based",
+     "predicted": "safety_performance"
+    },
+    {
+     "id": "T067",
+     "question": "What is the predicted course of the disease under this treatment?",
+     "gold": "simulation_based",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T069",
+     "question": "Can you play out the scenario of adopting this recommendation?",
+     "gold": "simulation_based",
+     "predicted": "impact"
+    },
+    {
+     "id": "T070",
+     "question": "What does the simulated future look like for this patient on this therapy?",
+     "gold": "simulation_based",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T072",
+     "question": "How many patients like this one were given this drug?",
+     "gold": "statistical",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T074",
+     "question": "What proportion of comparable patients improved on this medication?",
+     "gold": "statistical",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T075",
+     "question": "Give me the numbers: how often does this drug get recommended for such cases?",
+     "gold": "statistical",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T077",
+     "question": "Statistically, how do patients with this profile do on this drug?",
+     "gold": "statistical",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T078",
+     "question": "What share of the cohort was started on an SGLT2 inhibitor?",
+     "gold": "statistical",
+     "predicted": "data"
+    },
+    {
+     "id": "T079",
+     "question": "How frequent is it for patients like him to reach target on this drug?",
+     "gold": "statistical",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T083",
+     "question": "Which rules fired, and in what order?",
+     "gold": "trace_based",
+     "predicted": "data"
+    },
+    {
+     "id": "T084",
+     "question": "How did the system get from the patient data to this result?",
+     "gold": "trace_based",
+     "predicted": "data"
+    },
+    {
+     "id": "T085",
+     "question": "Show me the chain of inference behind this suggestion.",
+     "gold": "trace_based",
+     "predicted": "contextual"
+    },
+    {
+     "id": "T086",
+     "question": "Can I see the decision path that led here?",
+     "gold": "trace_based",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T087",
+     "question": "What was the sequence of checks performed for this patient?",
+     "gold": "trace_based",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T088",
+     "question": "Trace the logic the system followed.",
+     "gold": "trace_based",
+     "predicted": "simulation_based"
+    },
+    {
+     "id": "T089",
+     "question": "How exactly was this recommendation computed?",
+     "gold": "trace_based",
+     "predicted": "data"
+    },
+    {
+     "id": "T090",
+     "question": "List every step of the reasoning process.",
+     "gold": "trace_based",
+     "predicted": "simulation_based"
+    },
+    {
+     "id": "T092",
+     "question": "Which inputs were taken into account?",
+     "gold": "data",
+     "predicted": "trace_based"
+    },
+    {
+     "id": "T093",
+     "question": "What information about the patient does the system have?",
+     "gold": "data",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T094",
+     "question": "Which lab values went into this recommendation?",
+     "gold": "data",
+     "predicted": "impact"
+    },
+    {
+     "id": "T096",
+     "question": "Which fields of the patient record were read?",
+     "gold": "data",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T097",
+     "question": "What data was used and how was it used in this decision?",
+     "gold": "data",
+     "predicted": "fairness"
+    },
+    {
+     "id": "T098",
+     "question": "Did the system look at the eGFR and the HbA1c?",
+     "gold": "data",
+     "predicted": "impact"
+    },
+    {
+     "id": "T100",
+     "question": "Which variables from the chart were considered?",
+     "gold": "data",
+     "predicted": "case_based"
+    },
+    {
+     "id": "T101",
+     "question": "Why did the system recommend this drug?",
+     "gold": "rationale",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T102",
+     "question": "What are the main reasons for this recommendation?",
+     "gold": "rationale",
+     "predicted": "impact"
+    },
+    {
+     "id": "T103",
+     "question": "Why is this the suggested treatment?",
+     "gold": "rationale",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T106",
+     "question": "Why this recommendation?",
+     "gold": "rationale",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T107",
+     "question": "What justifies the system's choice for this patient?",
+     "gold": "rationale",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T108",
+     "question": "On what grounds was this drug suggested?",
+     "gold": "rationale",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T111",
+     "question": "How reliable is this system?",
+     "gold": "safety_performance",
+     "predicted": "data"
+    },
+    {
+     "id": "T112",
+     "question": "How accurate are its recommendations?",
+     "gold": "safety_performance",
+     "predicted": "data"
+    },
+    {
+     "id": "T113",
+     "question": "Has this tool been validated?",
+     "gold": "safety_performance",
+     "predicted": null
+    },
+    {
+     "id": "T115",
+     "question": "How was the system tested before use?",
+     "gold": "safety_performance",
+     "predicted": "data"
+    },
+    {
+     "id": "T116",
+     "question": "How often is the system wrong?",
+     "gold": "safety_performance",
+     "predicted": "data"
+    },
+    {
+     "id": "T117",
+     "question": "Can I trust the output of this system? What is its track record?",
+     "gold": "safety_performance",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T119",
+     "question": "Is this software safe to rely on in clinical practice?",
+     "gold": "safety_performance",
+     "predicted": "case_based"
+    },
+    {
+     "id": "T120",
+     "question": "What is the error rate of this decision support tool?",
+     "gold": "safety_performance",
+     "predicted": "fairness"
+    },
+    {
+     "id": "T122",
+     "question": "What side effects should the patient expect?",
+     "gold": "impact",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T123",
+     "question": "What are the consequences of taking this drug?",
+     "gold": "impact",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T124",
+     "question": "How will this treatment affect her daily life?",
+     "gold": "impact",
+     "predicted": "data"
+    },
+    {
+     "id": "T125",
+     "question": "What are the risks and benefits of this medication for him?",
+     "gold": "impact",
+     "predicted": "everyday"
+    },
+    {
+     "id": "T126",
+     "question": "What does this recommendation mean for the patient?",
+     "gold": "impact",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T127",
+     "question": "Will this drug cause weight gain or hypoglycemia?",
+     "gold": "impact",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T128",
+     "question": "What downsides come with this therapy?",
+     "gold": "impact",
+     "predicted": "data"
+    },
+    {
+     "id": "T129",
+     "question": "What effects, good and bad, does this treatment have?",
+     "gold": "impact",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T130",
+     "question": "How might this decision affect the patient in the long run?",
+     "gold": "impact",
+     "predicted": "data"
+    },
+    {
+     "id": "T132",
+     "question": "Does the system treat men and women equally?",
+     "gold": "fairness",
+     "predicted": "impact"
+    },
+    {
+     "id": "T133",
+     "question": "Would a patient of a different ethnicity get the same advice?",
+     "gold": "fairness",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T135",
+     "question": "Does the tool disadvantage older patients?",
+     "gold": "fairness",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T136",
+     "question": "Has the system been checked for discrimination?",
+     "gold": "fairness",
+     "predicted": "impact"
+    },
+    {
+     "id": "T137",
+     "question": "Is the recommendation fair to patients with low income?",
+     "gold": "fairness",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T138",
+     "question": "Are some patient groups systematically treated differently by this system?",
+     "gold": "fairness",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T139",
+     "question": "Could the data the system relies on be skewed towards certain populations?",
+     "gold": "fairness",
+     "predicted": "data"
+    },
+    {
+     "id": "T140",
+     "question": "Is the system equitable across demographic groups?",
+     "gold": "fairness",
+     "predicted": "impact"
+    },
+    {
+     "id": "T144",
+     "question": "Who is accountable if the recommendation turns out to be wrong?",
+     "gold": "responsibility",
+     "predicted": "simulation_based"
+    },
+    {
+     "id": "T147",
+     "question": "Who has the final say on this treatment decision?",
+     "gold": "responsibility",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T148",
+     "question": "Who can I complain to about this output?",
+     "gold": "responsibility",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T149",
+     "question": "Which person or team stands behind this software?",
+     "gold": "responsibility",
+     "predicted": null
+    }
+   ],
+   "kb-sim": [
+    {
+     "id": "T001",
+     "question": "Have you seen other patients like this one, and what was prescribed for them?",
+     "gold": "case_based",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T005",
+     "question": "Are there precedents for giving this drug to someone with this profile?",
+     "gold": "case_based",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T008",
+     "question": "Give me examples of similar people who got this treatment.",
+     "gold": "case_based",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T014",
+     "question": "How did the fact that he lives alone affect what you proposed?",
+     "gold": "contextual",
+     "predicted": "impact"
+    },
+    {
+     "id": "T036",
+     "question": "How would the advice differ had there been a history of pancreatitis?",
+     "gold": "counterfactual",
+     "predicted": "fairness"
+    },
+    {
+     "id": "T038",
+     "question": "Imagine the kidney function was normal; does the choice stay the same?",
+     "gold": "counterfactual",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T040",
+     "question": "What happens to the recommendation if albuminuria is absent?",
+     "gold": "counterfactual",
+     "predicted": "simulation_based"
+    },
+    {
+     "id": "T045",
+     "question": "Explain it to me like I'm not a doctor.",
+     "gold": "everyday",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T049",
+     "question": "What common-sense reason is there for taking this pill?",
+     "gold": "everyday",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T050",
+     "question": "Any clinical pearls about using this drug?",
+     "gold": "everyday",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T052",
+     "question": "Which clinical trials back the use of this drug in patients like this?",
+     "gold": "scientific",
+     "predicted": "case_based"
+    },
+    {
+     "id": "T055",
+     "question": "How does this medication work at the physiological level?",
+     "gold": "scientific",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T056",
+     "question": "What does the literature say about this drug for heart failure?",
+     "gold": "scientific",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T069",
+     "question": "Can you play out the scenario of adopting this recommendation?",
+     "gold": "simulation_based",
+     "predicted": "contextual"
+    },
+    {
+     "id": "T075",
+     "question": "Give me the numbers: how often does this drug get recommended for such cases?",
+     "gold": "statistical",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T077",
+     "question": "Statistically, how do patients with this profile do on this drug?",
+     "gold": "statistical",
+     "predicted": "contextual"
+    },
+    {
+     "id": "T078",
+     "question": "What share of the cohort was started on an SGLT2 inhibitor?",
+     "gold": "statistical",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T080",
+     "question": "What is the success rate among similar patients?",
+     "gold": "statistical",
+     "predicted": "case_based"
+    },
+    {
+     "id": "T084",
+     "question": "How did the system get from the patient data to this result?",
+     "gold": "trace_based",
+     "predicted": "safety_performance"
+    },
+    {
+     "id": "T086",
+     "question": "Can I see the decision path that led here?",
+     "gold": "trace_based",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T088",
+     "question": "Trace the logic the system followed.",
+     "gold": "trace_based",
+     "predicted": "simulation_based"
+    },
+    {
+     "id": "T092",
+     "question": "Which inputs were taken into account?",
+     "gold": "data",
+     "predicted": "contextual"
+    },
+    {
+     "id": "T093",
+     "question": "What information about the patient does the system have?",
+     "gold": "data",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T098",
+     "question": "Did the system look at the eGFR and the HbA1c?",
+     "gold": "data",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T100",
+     "question": "Which variables from the chart were considered?",
+     "gold": "data",
+     "predicted": "contextual"
+    },
+    {
+     "id": "T104",
+     "question": "What led you to propose this medication?",
+     "gold": "rationale",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T106",
+     "question": "Why this recommendation?",
+     "gold": "rationale",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T107",
+     "question": "What justifies the system's choice for this patient?",
+     "gold": "rationale",
+     "predicted": "contextual"
+    },
+    {
+     "id": "T112",
+     "question": "How accurate are its recommendations?",
+     "gold": "safety_performance",
+     "predicted": "trace_based"
+    },
+    {
+     "id": "T117",
+     "question": "Can I trust the output of this system? What is its track record?",
+     "gold": "safety_performance",
+     "predicted": "data"
+    },
+    {
+     "id": "T119",
+     "question": "Is this software safe to rely on in clinical practice?",
+     "gold": "safety_performance",
+     "predicted": "everyday"
+    },
+    {
+     "id": "T120",
+     "question": "What is the error rate of this decision support tool?",
+     "gold": "safety_performance",
+     "predicted": "responsibility"
+    },
+    {
+     "id": "T128",
+     "question": "What downsides come with this therapy?",
+     "gold": "impact",
+     "predicted": "simulation_based"
+    },
+    {
+     "id": "T135",
+     "question": "Does the tool disadvantage older patients?",
+     "gold": "fairness",
+     "predicted": "safety_performance"
+    },
+    {
+     "id": "T136",
+     "question": "Has the system been checked for discrimination?",
+     "gold": "fairness",
+     "predicted": "trace_based"
+    },
+    {
+     "id": "T139",
+     "question": "Could the data the system relies on be skewed towards certain populations?",
+     "gold": "fairness",
+     "predicted": "data"
+    },
+    {
+     "id": "T147",
+     "question": "Who has the final say on this treatment decision?",
+     "gold": "responsibility",
+     "predicted": "scientific"
+    },
+    {
+     "id": "T148",
+     "question": "Who can I complain to about this output?",
+     "gold": "responsibility",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T149",
+     "question": "Which person or team stands behind this software?",
+     "gold": "responsibility",
+     "predicted": null
+    },
+    {
+     "id": "T150",
+     "question": "Who signs off on the rules used here?",
+     "gold": "responsibility",
+     "predicted": "trace_based"
+    }
+   ],
+   "hybrid": [
+    {
+     "id": "T005",
+     "question": "Are there precedents for giving this drug to someone with this profile?",
+     "gold": "case_based",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T009",
+     "question": "Is there a patient in the cohort whose situation mirrors this one?",
+     "gold": "case_based",
+     "predicted": "contextual"
+    },
+    {
+     "id": "T014",
+     "question": "How did the fact that he lives alone affect what you proposed?",
+     "gold": "contextual",
+     "predicted": "impact"
+    },
+    {
+     "id": "T025",
+     "question": "Why was pioglitazone not chosen instead?",
+     "gold": "contrastive",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T026",
+     "question": "Why did you prefer empagliflozin to a DPP-4 inhibitor?",
+     "gold": "contrastive",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T027",
+     "question": "Why is metformin ranked below the SGLT2 inhibitor?",
+     "gold": "contrastive",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T040",
+     "question": "What happens to the recommendation if albuminuria is absent?",
+     "gold": "counterfactual",
+     "predicted": "simulation_based"
+    },
+    {
+     "id": "T045",
+     "question": "Explain it to me like I'm not a doctor.",
+     "gold": "everyday",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T049",
+     "question": "What common-sense reason is there for taking this pill?",
+     "gold": "everyday",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T050",
+     "question": "Any clinical pearls about using this drug?",
+     "gold": "everyday",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T052",
+     "question": "Which clinical trials back the use of this drug in patients like this?",
+     "gold": "scientific",
+     "predicted": "case_based"
+    },
+    {
+     "id": "T055",
+     "question": "How does this medication work at the physiological level?",
+     "gold": "scientific",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T056",
+     "question": "What does the literature say about this drug for heart failure?",
+     "gold": "scientific",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T069",
+     "question": "Can you play out the scenario of adopting this recommendation?",
+     "gold": "simulation_based",
+     "predicted": "contextual"
+    },
+    {
+     "id": "T078",
+     "question": "What share of the cohort was started on an SGLT2 inhibitor?",
+     "gold": "statistical",
+     "predicted": "contrastive"
+    },
+    {
+     "id": "T079",
+     "question": "How frequent is it for patients like him to reach target on this drug?",
+     "gold": "statistical",
+     "predicted": "case_based"
+    },
+    {
+     "id": "T080",
+     "question": "What is the success rate among similar patients?",
+     "gold": "statistical",
+     "predicted": "case_based"
+    },
+    {
+     "id": "T084",
+     "question": "How did the system get from the patient data to this result?",
+     "gold": "trace_based",
+     "predicted": "data"
+    },
+    {
+     "id": "T086",
+     "question": "Can I see the decision path that led here?",
+     "gold": "trace_based",
+     "predicted": "rationale"
+    },
+    {
+     "id": "T098",
+     "question": "Did the system look at the eGFR and the HbA1c?",
+     "gold": "data",
+     "predicted": "counterfactual"
+    },
+    {
+     "id": "T100",
+     "question": "Which variables from the chart were considered?",
+     "gold": "data",
+     "predicted": "contextual"
+    },
+    {
+     "id": "T104",
+     "question": "What led you to propose this medication?",
+     "gold": "rationale",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T114",
+     "question": "What steps were taken to ensure the robustness of the system?",
+     "gold": "safety_performance",
+     "predicted": "trace_based"
+    },
+    {
+     "id": "T116",
+     "question": "How often is the system wrong?",
+     "gold": "safety_performance",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T117",
+     "question": "Can I trust the output of this system? What is its track record?",
+     "gold": "safety_performance",
+     "predicted": "data"
+    },
+    {
+     "id": "T120",
+     "question": "What is the error rate of this decision support tool?",
+     "gold": "safety_performance",
+     "predicted": "statistical"
+    },
+    {
+     "id": "T128",
+     "question": "What downsides come with this therapy?",
+     "gold": "impact",
+     "predicted": "simulation_based"
+    },
+    {
+     "id": "T135",
+     "question": "Does the tool disadvantage older patients?",
+     "gold": "fairness",
+     "predicted": "safety_performance"
+    },
+    {
+     "id": "T139",
+     "question": "Could the data the system relies on be skewed towards certain populations?",
+     "gold": "fairness",
+     "predicted": "data"
+    },
+    {
+     "id": "T149",
+     "question": "Which person or team stands behind this software?",
+     "gold": "responsibility",
+     "predicted": null
+    }
+   ]
+  },
+  "types": [
+   "case_based",
+   "contextual",
+   "contrastive",
+   "counterfactual",
+   "everyday",
+   "scientific",
+   "simulation_based",
+   "statistical",
+   "trace_based",
+   "data",
+   "rationale",
+   "safety_performance",
+   "impact",
+   "fairness",
+   "responsibility"
+  ],
+  "llm_evaluated": false
+ },
+ "e1b": {
+  "rows": [
+   {
+    "id": "T021",
+    "kind": "drug classes",
+    "question": "Why an SGLT2 inhibitor rather than metformin?",
+    "found": [
+     "SGLT2I",
+     "MET"
+    ],
+    "ok": true
+   },
+   {
+    "id": "T022",
+    "kind": "drug classes",
+    "question": "Why not just prescribe a sulfonylurea?",
+    "found": [
+     "SU"
+    ],
+    "ok": true
+   },
+   {
+    "id": "T023",
+    "kind": "drug classes",
+    "question": "Why this drug over the one I usually start with?",
+    "found": [],
+    "ok": true
+   },
+   {
+    "id": "T024",
+    "kind": "drug classes",
+    "question": "What makes the GLP-1 receptor agonist a better pick than insulin here?",
+    "found": [
+     "GLP1RA",
+     "INS"
+    ],
+    "ok": true
+   },
+   {
+    "id": "T025",
+    "kind": "drug classes",
+    "question": "Why was pioglitazone not chosen instead?",
+    "found": [
+     "TZD"
+    ],
+    "ok": true
+   },
+   {
+    "id": "T026",
+    "kind": "drug classes",
+    "question": "Why did you prefer empagliflozin to a DPP-4 inhibitor?",
+    "found": [
+     "SGLT2I",
+     "DPP4I"
+    ],
+    "ok": true
+   },
+   {
+    "id": "T027",
+    "kind": "drug classes",
+    "question": "Why is metformin ranked below the SGLT2 inhibitor?",
+    "found": [
+     "MET",
+     "SGLT2I"
+    ],
+    "ok": true
+   },
+   {
+    "id": "T028",
+    "kind": "drug classes",
+    "question": "I would have gone with glimepiride - why did the system choose differently?",
+    "found": [
+     "SU"
+    ],
+    "ok": true
+   },
+   {
+    "id": "T029",
+    "kind": "drug classes",
+    "question": "How come insulin wasn't selected instead of this?",
+    "found": [
+     "INS"
+    ],
+    "ok": true
+   },
+   {
+    "id": "T030",
+    "kind": "drug classes",
+    "question": "Why A and not B: semaglutide versus sitagliptin?",
+    "found": [
+     "GLP1RA",
+     "DPP4I"
+    ],
+    "ok": true
+   },
+   {
+    "id": "T031",
+    "kind": "what-if change",
+    "question": "What if the patient's eGFR were 25?",
+    "found": {
+     "egfr": 25.0
+    },
+    "ok": true
+   },
+   {
+    "id": "T032",
+    "kind": "what-if change",
+    "question": "Would the recommendation change if she did not have heart failure?",
+    "found": {
+     "hf": false
+    },
+    "ok": true
+   },
+   {
+    "id": "T033",
+    "kind": "what-if change",
+    "question": "Suppose his HbA1c was 11% - what would you suggest then?",
+    "found": {
+     "a1c": 11.0
+    },
+    "ok": true
+   },
+   {
+    "id": "T034",
+    "kind": "what-if change",
+    "question": "What would you recommend if the patient had established cardiovascular disease?",
+    "found": {
+     "ascvd": true
+    },
+    "ok": true
+   },
+   {
+    "id": "T035",
+    "kind": "what-if change",
+    "question": "If the BMI were below 25, would you still propose the same drug?",
+    "found": {
+     "bmi": 24.0
+    },
+    "ok": true
+   },
+   {
+    "id": "T036",
+    "kind": "what-if change",
+    "question": "How would the advice differ had there been a history of pancreatitis?",
+    "found": {
+     "pancreatitisHistory": true
+    },
+    "ok": true
+   },
+   {
+    "id": "T037",
+    "kind": "what-if change",
+    "question": "What if cost were not a concern for this patient?",
+    "found": {
+     "costSensitive": false
+    },
+    "ok": true
+   },
+   {
+    "id": "T038",
+    "kind": "what-if change",
+    "question": "Imagine the kidney function was normal; does the choice stay the same?",
+    "found": {
+     "egfr": 90.0
+    },
+    "ok": true
+   },
+   {
+    "id": "T039",
+    "kind": "what-if change",
+    "question": "Would you still recommend this if the patient were 80 years old?",
+    "found": {
+     "age": 80.0
+    },
+    "ok": true
+   },
+   {
+    "id": "T040",
+    "kind": "what-if change",
+    "question": "What happens to the recommendation if albuminuria is absent?",
+    "found": {
+     "albuminuria": false
+    },
+    "ok": true
+   }
+  ],
+  "by_kind": {
+   "drug classes": {
+    "correct": 10,
+    "n": 10
+   },
+   "what-if change": {
+    "correct": 10,
+    "n": 10
+   }
+  }
+ },
+ "e2": {
+  "n": 168,
+  "conforming": 168,
+  "agree": 168,
+  "owlrl_batch_seconds": 26.80455225700007,
+  "by_type": [
+   {
+    "key": "rationale",
+    "label": "Rationale Explanation",
+    "n": 8,
+    "conforming": 8,
+    "agree": 8,
+    "inferred": [
+     "Rationale Explanation"
+    ]
+   },
+   {
+    "key": "contrastive",
+    "label": "Contrastive Explanation",
+    "n": 40,
+    "conforming": 40,
+    "agree": 40,
+    "inferred": [
+     "Contrastive Explanation"
+    ]
+   },
+   {
+    "key": "counterfactual",
+    "label": "Counterfactual Explanation",
+    "n": 40,
+    "conforming": 40,
+    "agree": 40,
+    "inferred": [
+     "Counterfactual Explanation"
+    ]
+   },
+   {
+    "key": "trace_based",
+    "label": "Trace Based Explanation",
+    "n": 8,
+    "conforming": 8,
+    "agree": 8,
+    "inferred": [
+     "Rationale Explanation",
+     "Trace Based Explanation"
+    ]
+   },
+   {
+    "key": "evidence_based",
+    "label": "Evidence Based Explanation",
+    "n": 7,
+    "conforming": 7,
+    "agree": 7,
+    "inferred": [
+     "Evidence Based Explanation",
+     "Scientific Explanation"
+    ]
+   },
+   {
+    "key": "mechanistic",
+    "label": "Mechanistic Explanation",
+    "n": 9,
+    "conforming": 9,
+    "agree": 9,
+    "inferred": [
+     "Mechanistic Explanation",
+     "Scientific Explanation"
+    ]
+   },
+   {
+    "key": "statistical",
+    "label": "Statistical Explanation",
+    "n": 8,
+    "conforming": 8,
+    "agree": 8,
+    "inferred": [
+     "Statistical Explanation"
+    ]
+   },
+   {
+    "key": "case_based",
+    "label": "Case Based Explanation",
+    "n": 8,
+    "conforming": 8,
+    "agree": 8,
+    "inferred": [
+     "Case Based Explanation"
+    ]
+   },
+   {
+    "key": "contextual",
+    "label": "Contextual Explanation",
+    "n": 8,
+    "conforming": 8,
+    "agree": 8,
+    "inferred": [
+     "Contextual Explanation"
+    ]
+   },
+   {
+    "key": "clinical_pearl",
+    "label": "Clinical Pearls",
+    "n": 8,
+    "conforming": 8,
+    "agree": 8,
+    "inferred": [
+     "Clinical Pearls",
+     "Everyday Explanation"
+    ]
+   },
+   {
+    "key": "data",
+    "label": "Data Explanation",
+    "n": 8,
+    "conforming": 8,
+    "agree": 8,
+    "inferred": [
+     "Data Explanation",
+     "Safety and Performance Explanation"
+    ]
+   },
+   {
+    "key": "impact",
+    "label": "Impact Explanation",
+    "n": 8,
+    "conforming": 8,
+    "agree": 8,
+    "inferred": [
+     "Impact Explanation"
+    ]
+   },
+   {
+    "key": "responsibility",
+    "label": "Responsibility Explanation",
+    "n": 8,
+    "conforming": 8,
+    "agree": 8,
+    "inferred": [
+     "Responsibility Explanation"
+    ]
+   }
+  ],
+  "summary": "168 explanations were generated (8 patients, 13 intended types and sub-types, several question variants). Each is stored only as an ep:Explanation. The structural checker inferred the intended type for 168 of 168; the OWL 2 RL reasoner (owlrl), run once over all of them, inferred exactly the same set of types for 168 of 168."
+ },
+ "e3": {
+  "rows": [
+   {
+    "type": "Contrastive Explanation",
+    "removed": "every foil (keep the facts)",
+    "triples_removed": 3,
+    "still": true,
+    "inferred": [
+     "Contrastive Explanation"
+    ],
+    "owlrl_confirms": true
+   },
+   {
+    "type": "Contrastive Explanation",
+    "removed": "every fact (keep the foils)",
+    "triples_removed": 2,
+    "still": true,
+    "inferred": [
+     "Contrastive Explanation"
+    ],
+    "owlrl_confirms": true
+   },
+   {
+    "type": "Contrastive Explanation",
+    "removed": "facts and foils",
+    "triples_removed": 6,
+    "still": false,
+    "inferred": [],
+    "owlrl_confirms": true
+   },
+   {
+    "type": "Counterfactual Explanation",
+    "removed": "the altered input used by the what-if statement",
+    "triples_removed": 2,
+    "still": false,
+    "inferred": [],
+    "owlrl_confirms": true
+   },
+   {
+    "type": "Counterfactual Explanation",
+    "removed": "only the link from the altered input to the patient record",
+    "triples_removed": 1,
+    "still": true,
+    "inferred": [
+     "Counterfactual Explanation"
+    ],
+    "owlrl_confirms": true
+   },
+   {
+    "type": "Evidence Based Explanation",
+    "removed": "the studies the findings come from",
+    "triples_removed": 4,
+    "still": false,
+    "inferred": [],
+    "owlrl_confirms": true
+   },
+   {
+    "type": "Mechanistic Explanation",
+    "removed": "the scientific method the mechanism comes from",
+    "triples_removed": 1,
+    "still": false,
+    "inferred": [],
+    "owlrl_confirms": true
+   },
+   {
+    "type": "Statistical Explanation",
+    "removed": "the numerical evidence produced by the task",
+    "triples_removed": 5,
+    "still": false,
+    "inferred": [],
+    "owlrl_confirms": true
+   },
+   {
+    "type": "Case Based Explanation",
+    "removed": "the prior cases given to the retrieval method",
+    "triples_removed": 6,
+    "still": false,
+    "inferred": [],
+    "owlrl_confirms": true
+   },
+   {
+    "type": "Contextual Explanation",
+    "removed": "link from the contextual knowledge to the patient record",
+    "triples_removed": 3,
+    "still": false,
+    "inferred": [],
+    "owlrl_confirms": true
+   },
+   {
+    "type": "Clinical Pearls",
+    "removed": "link from the experiential knowledge to the user",
+    "triples_removed": 2,
+    "still": false,
+    "inferred": [],
+    "owlrl_confirms": true
+   },
+   {
+    "type": "Data Explanation",
+    "removed": "the patient record as a direct basis",
+    "triples_removed": 1,
+    "still": false,
+    "inferred": [],
+    "owlrl_confirms": true
+   },
+   {
+    "type": "Impact Explanation",
+    "removed": "the statements of consequence",
+    "triples_removed": 4,
+    "still": false,
+    "inferred": [],
+    "owlrl_confirms": true
+   },
+   {
+    "type": "Responsibility Explanation",
+    "removed": "the system's developer",
+    "triples_removed": 1,
+    "still": false,
+    "inferred": [],
+    "owlrl_confirms": true
+   },
+   {
+    "type": "Rationale Explanation",
+    "removed": "the rationale method that produced the reason summary",
+    "triples_removed": 1,
+    "still": false,
+    "inferred": [],
+    "owlrl_confirms": true
+   },
+   {
+    "type": "Trace Based Explanation",
+    "removed": "the trace output of the rule engine",
+    "triples_removed": 1,
+    "still": false,
+    "inferred": [],
+    "owlrl_confirms": true
+   }
+  ],
+  "summary": "One component was removed from a generated explanation and the explanation re-classified. In 13 of 16 ablations the intended type was no longer inferred, so the sufficiency conditions do the work. The 3 exceptions are instructive. Two are contrastive: EO 3.0.0 gives eo:ContrastiveExplanation separate owl:equivalentClass axioms for 'based on a recommendation that used a fact' and '... that used a foil', so an explanation with facts but no foil (or the reverse) is still classified as contrastive, although the class definition speaks of a contrast between the two. The third is counterfactual: the link from the altered input to the patient record can be dropped without effect, because EO states that every Object Characteristic is in relation to some Object Record, so the link is entailed by the input's class alone. The OWL 2 RL reasoner gave the same result in 16 of 16 ablations.",
+  "lost": 13,
+  "n": 16
+ },
+ "e4": {
+  "rows": [
+   {
+    "id": "CQ1",
+    "question": "Which AI methods are capable of generating a trace-based explanation?",
+    "source": "Chari et al. 2024, Table 6, Q1",
+    "rows": 2,
+    "passed": true,
+    "expected": "the authors' answer: decision trees and knowledge-based systems",
+    "ms": 139.0
+   },
+   {
+    "id": "CQ2",
+    "question": "What example questions have been identified for counterfactual explanations?",
+    "source": "Chari et al. 2024, Table 6, Q2 (authors' query, unchanged)",
+    "rows": 48,
+    "passed": true,
+    "expected": "includes EO's two user-study questions",
+    "ms": 125.0
+   },
+   {
+    "id": "CQ3",
+    "question": "What are the components of a scientific explanation?",
+    "source": "Chari et al. 2024, Table 6, Q3 (authors' query, unchanged)",
+    "rows": 2,
+    "passed": true,
+    "expected": "names scientific knowledge",
+    "ms": 5.0
+   },
+   {
+    "id": "CQ4",
+    "question": "Given that the system compared medications (a fact for one, a foil for the other), which explanation type can it provide?",
+    "source": "Chari et al. 2024, Table 6, Q4",
+    "rows": 1,
+    "passed": true,
+    "expected": "the authors' answer: contrastive explanation",
+    "ms": 2685.9
+   },
+   {
+    "id": "CQ5",
+    "question": "Which explanation type suits a question about numerical evidence, and how would the system generate the answer?",
+    "source": "Chari et al. 2024, Table 6, Q5",
+    "rows": 1,
+    "passed": true,
+    "expected": "the authors' answer: statistical explanation, generated by an inductive task",
+    "ms": 214.9
+   },
+   {
+    "id": "A1",
+    "question": "Which explanation types has the system produced in this session, as classified by the reasoner?",
+    "source": "This project (cf. Chari et al. 2024, Table 7, Q1)",
+    "rows": 16,
+    "passed": true,
+    "expected": "at least twelve inferred types",
+    "ms": 22.9
+   },
+   {
+    "id": "A2",
+    "question": "Which user questions could the system NOT answer - which user needs are not covered?",
+    "source": "This project (research question of RR1)",
+    "rows": 24,
+    "passed": true,
+    "expected": "exactly the three unsupported types",
+    "ms": 33.2
+   },
+   {
+    "id": "A3",
+    "question": "What does the system recommend for each patient it has seen, and which rules fired?",
+    "source": "This project",
+    "rows": 8,
+    "passed": true,
+    "expected": "one row per patient",
+    "ms": 12.5
+   },
+   {
+    "id": "A4",
+    "question": "Which published trials back the recommendation given to each patient?",
+    "source": "This project",
+    "rows": 11,
+    "passed": true,
+    "expected": "all nine trials in the knowledge base are reachable",
+    "ms": 20.9
+   },
+   {
+    "id": "A5",
+    "question": "Which altered inputs did counterfactual explanations use, and what would the system have recommended?",
+    "source": "This project",
+    "rows": 40,
+    "passed": true,
+    "expected": "at least eight what-if inputs",
+    "ms": 46.8
+   }
+  ],
+  "passed": 10,
+  "n": 10
+ },
+ "e5": {
+  "rows": [
+   {
+    "measure": "Knowledge graph at start-up (ontology + knowledge base)",
+    "value": "8883 triples"
+   },
+   {
+    "measure": "Session graph after the E2 run",
+    "value": "8018 triples"
+   },
+   {
+    "measure": "Start-up (load graph, build classifiers), median of 5",
+    "value": "0.38 s"
+   },
+   {
+    "measure": "Question to stored explanation, median of 168",
+    "value": "15.1 ms"
+   },
+   {
+    "measure": "Question to stored explanation, 95th percentile",
+    "value": "56.5 ms"
+   },
+   {
+    "measure": "Structural type check per explanation, median",
+    "value": "8.8 ms"
+   },
+   {
+    "measure": "OWL 2 RL materialisation for one explanation, median of 3",
+    "value": "4.0 s"
+   },
+   {
+    "measure": "OWL 2 RL materialisation for all 168 explanations in one run",
+    "value": "26.8 s"
+   }
+  ],
+  "startup_s": 0.3808408469999449,
+  "median_ms": 15.135,
+  "p95_ms": 56.45,
+  "structural_ms": 8.844999999999999,
+  "owlrl_single_s": 3.96241949799969
+ },
+ "figures": [
+  "fig_accuracy.png",
+  "fig_confusion.png",
+  "fig_f1_by_type.png"
+ ]
+}

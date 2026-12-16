@@ -1,0 +1,190 @@
+# ---------------------------------------------------------------------------
+# EO-Explain application ontology (t2d)
+#
+# A small domain vocabulary for a guideline-based type-2 diabetes decision
+# support prototype.  Every class that takes part in an explanation is aligned
+# to a class of the Explanation Ontology (EO, https://purl.org/heals/eo) or of
+# SIO, so that EO's sufficiency conditions can classify our explanations.
+#
+# NOTE on namespaces: EO 3.0.0 mixes two namespaces - most terms live under
+# https://purl.org/heals/eo# (prefix eo:) but a few (Characteristic, System,
+# Parameter, hasCharacteristic, hasParameter ...) live under
+# http://purl.org/heals/eo# (prefix eo1:).  We reuse each IRI exactly as it is
+# published.
+# ---------------------------------------------------------------------------
+@prefix t2d:  <http://example.org/eo-explain/t2d#> .
+@prefix eo:   <https://purl.org/heals/eo#> .
+@prefix eo1:  <http://purl.org/heals/eo#> .
+@prefix ep:   <http://linkedu.eu/dedalo/explanationPattern.owl#> .
+@prefix sio:  <http://semanticscience.org/resource/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix owl:  <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+
+<http://example.org/eo-explain/t2d> a owl:Ontology ;
+    rdfs:label "EO-Explain type-2 diabetes application ontology" ;
+    dcterms:description "Domain vocabulary for an Explanation-Ontology-driven clinical decision support prototype (course project; not for clinical use)." ;
+    owl:versionInfo "1.0" ;
+    rdfs:seeAlso <https://purl.org/heals/eo> .
+
+# ------------------------------------------------------------------ patients
+t2d:Patient a owl:Class ;
+    rdfs:label "Patient" ;
+    rdfs:subClassOf sio:SIO_000393 .                      # sio:patient
+
+t2d:PatientRecord a owl:Class ;
+    rdfs:label "Patient record" ;
+    rdfs:comment "The record of one patient case that the decision support system reads as input." ;
+    rdfs:subClassOf eo:object_record .
+
+t2d:PriorCase a owl:Class ;
+    rdfs:label "Prior case" ;
+    rdfs:comment "A record from the (synthetic) cohort of earlier patients, used for case-based and statistical explanations." ;
+    rdfs:subClassOf eo:object_record .
+
+t2d:Feature a owl:Class ; rdfs:label "Feature" ;
+    rdfs:comment "A variable the decision support system can read (vocabulary entry, not a value)." .
+t2d:ClinicalFeature a owl:Class ; rdfs:label "Clinical feature" ; rdfs:subClassOf t2d:Feature .
+t2d:ContextFeature  a owl:Class ; rdfs:label "Context feature"  ; rdfs:subClassOf t2d:Feature ;
+    rdfs:comment "A person-centred factor outside the clinical findings (cost, preferences, living situation)." .
+
+t2d:Observation a owl:Class ;
+    rdfs:label "Observation" ;
+    rdfs:comment "The value of a clinical feature in one record." ;
+    rdfs:subClassOf eo:ObjectCharacteristic .
+
+t2d:ContextObservation a owl:Class ;
+    rdfs:label "Context observation" ;
+    rdfs:comment "The value of a context feature in one record; contextual knowledge in EO terms." ;
+    rdfs:subClassOf eo:Contextual_Knowledge .
+
+t2d:HypotheticalCharacteristic a owl:Class ;
+    rdfs:label "Hypothetical characteristic" ;
+    rdfs:comment "A what-if value for a feature, used as the altered input of a counterfactual explanation." ;
+    rdfs:subClassOf eo:ObjectCharacteristic .
+
+# ------------------------------------------------------- guideline knowledge
+t2d:DrugClass a owl:Class ; rdfs:label "Glucose-lowering drug class" .
+
+t2d:KnowledgeSource a owl:Class ; rdfs:label "Knowledge source" .
+
+t2d:GuidelineRule a owl:Class ;
+    rdfs:label "Guideline rule" ;
+    rdfs:comment "A machine-readable simplification of one guideline statement." ;
+    rdfs:subClassOf eo:knowledge .
+t2d:IndicationRule a owl:Class ; rdfs:label "Indication rule" ; rdfs:subClassOf t2d:GuidelineRule .
+t2d:ContextRule    a owl:Class ; rdfs:label "Context rule"    ; rdfs:subClassOf t2d:GuidelineRule .
+t2d:ExclusionRule  a owl:Class ; rdfs:label "Exclusion rule"  ; rdfs:subClassOf t2d:GuidelineRule .
+
+t2d:ClinicalTrial a owl:Class ;
+    rdfs:label "Clinical trial" ;
+    rdfs:subClassOf sio:SIO_001066 .                      # sio:study
+
+t2d:TrialFinding a owl:Class ;
+    rdfs:label "Trial finding" ;
+    rdfs:subClassOf eo:ScientificKnowledge .
+
+t2d:MechanismOfAction a owl:Class ;
+    rdfs:label "Mechanism of action" ;
+    rdfs:subClassOf eo:ScientificKnowledge .
+
+t2d:PracticePearl a owl:Class ;
+    rdfs:label "Practice pearl" ;
+    rdfs:comment "A short piece of practical prescribing experience." ;
+    rdfs:subClassOf eo:ExperentialKnowledge .
+
+t2d:Consequence a owl:Class ;
+    rdfs:label "Consequence of treatment" ;
+    rdfs:subClassOf sio:SIO_001384 .                      # sio:statement of consequence
+t2d:Benefit a owl:Class ; rdfs:label "Benefit" ; rdfs:subClassOf t2d:Consequence .
+t2d:Risk    a owl:Class ; rdfs:label "Risk or burden" ; rdfs:subClassOf t2d:Consequence .
+
+t2d:CohortStatistic a owl:Class ;
+    rdfs:label "Cohort statistic" ;
+    rdfs:subClassOf eo:Numerical_Evidence .
+
+t2d:TraceStep a owl:Class ; rdfs:label "Trace step" ;
+    rdfs:comment "One step of the rule engine's execution trace." .
+
+t2d:RankedOption a owl:Class ; rdfs:label "Ranked option" ;
+    rdfs:comment "One drug class as scored by the rule engine for one patient record." .
+
+# ------------------------------------------------------------ object properties
+t2d:hasRecord      a owl:ObjectProperty ; rdfs:label "has record" ; rdfs:domain t2d:Patient ; rdfs:range t2d:PatientRecord .
+t2d:ofFeature      a owl:ObjectProperty ; rdfs:label "of feature" ; rdfs:range t2d:Feature .
+t2d:aboutDrugClass a owl:ObjectProperty ; rdfs:label "about drug class" ; rdfs:range t2d:DrugClass .
+t2d:when           a owl:ObjectProperty ; rdfs:label "when (condition)" ; rdfs:domain t2d:GuidelineRule .
+t2d:onFeature      a owl:ObjectProperty ; rdfs:label "on feature" ; rdfs:range t2d:Feature .
+t2d:adjusts        a owl:ObjectProperty ; rdfs:label "adjusts (score contribution)" ; rdfs:domain t2d:GuidelineRule .
+t2d:drugClass      a owl:ObjectProperty ; rdfs:label "drug class" ; rdfs:range t2d:DrugClass .
+t2d:excludes       a owl:ObjectProperty ; rdfs:label "excludes" ; rdfs:domain t2d:ExclusionRule ; rdfs:range t2d:DrugClass .
+t2d:source         a owl:ObjectProperty ; rdfs:label "source" ; rdfs:range t2d:KnowledgeSource .
+t2d:supportedBy    a owl:ObjectProperty ; rdfs:label "supported by" ; rdfs:domain t2d:GuidelineRule ; rdfs:range t2d:TrialFinding .
+t2d:recommendsClass a owl:ObjectProperty ; rdfs:label "recommends drug class" ; rdfs:range t2d:DrugClass .
+t2d:forRecord      a owl:ObjectProperty ; rdfs:label "for record" ; rdfs:range eo:object_record .
+t2d:received       a owl:ObjectProperty ; rdfs:label "received (treatment)" ; rdfs:domain t2d:PriorCase ; rdfs:range t2d:DrugClass .
+t2d:intendedType   a owl:ObjectProperty ; rdfs:label "intended explanation type" ;
+    rdfs:comment "The EO explanation class chosen by the question classifier. Deliberately NOT rdf:type: the type is left for the OWL reasoner to infer from EO's sufficiency conditions." .
+t2d:hasStep        a owl:ObjectProperty ; rdfs:label "has step" ; rdfs:range t2d:TraceStep .
+t2d:appliesRule    a owl:ObjectProperty ; rdfs:label "applies rule" ; rdfs:range t2d:GuidelineRule .
+t2d:refersToRule   a owl:ObjectProperty ; rdfs:label "refers to rule" ; rdfs:range t2d:GuidelineRule .
+
+# ---------------------------------------------------------- datatype properties
+t2d:featureKey  a owl:DatatypeProperty ; rdfs:label "feature key" .
+t2d:unit        a owl:DatatypeProperty ; rdfs:label "unit" .
+t2d:valueType   a owl:DatatypeProperty ; rdfs:label "value type" .
+t2d:operator    a owl:DatatypeProperty ; rdfs:label "operator" .
+t2d:value       a owl:DatatypeProperty ; rdfs:label "value" .
+t2d:weight      a owl:DatatypeProperty ; rdfs:label "weight" .
+t2d:ruleId      a owl:DatatypeProperty ; rdfs:label "rule id" .
+t2d:recommendationNumber a owl:DatatypeProperty ; rdfs:label "recommendation number" .
+t2d:evidenceGrade a owl:DatatypeProperty ; rdfs:label "evidence grade" .
+t2d:citation    a owl:DatatypeProperty ; rdfs:label "citation" .
+t2d:reason      a owl:DatatypeProperty ; rdfs:label "reason (plain text)" .
+t2d:memberDrug  a owl:DatatypeProperty ; rdfs:label "member drug" .
+t2d:article     a owl:DatatypeProperty ; rdfs:label "indefinite article used in generated text" .
+t2d:route       a owl:DatatypeProperty ; rdfs:label "route of administration" .
+t2d:cost        a owl:DatatypeProperty ; rdfs:label "relative cost" .
+t2d:hypoglycemiaRisk a owl:DatatypeProperty ; rdfs:label "hypoglycaemia risk" .
+t2d:weightEffect a owl:DatatypeProperty ; rdfs:label "effect on body weight" .
+t2d:efficacy    a owl:DatatypeProperty ; rdfs:label "glucose-lowering efficacy" .
+t2d:tieBreak    a owl:DatatypeProperty ; rdfs:label "tie-break order" .
+t2d:score       a owl:DatatypeProperty ; rdfs:label "score" .
+t2d:rank        a owl:DatatypeProperty ; rdfs:label "rank" .
+t2d:excluded    a owl:DatatypeProperty ; rdfs:label "excluded" .
+t2d:fired       a owl:DatatypeProperty ; rdfs:label "fired" .
+t2d:status      a owl:DatatypeProperty ; rdfs:label "status" .
+t2d:classifiedBy a owl:DatatypeProperty ; rdfs:label "classified by (strategy)" .
+t2d:order       a owl:DatatypeProperty ; rdfs:label "order" .
+t2d:reachedGoal a owl:DatatypeProperty ; rdfs:label "reached HbA1c goal at 12 months (simulated)" .
+t2d:population  a owl:DatatypeProperty ; rdfs:label "population" .
+t2d:participants a owl:DatatypeProperty ; rdfs:label "participants" .
+t2d:result      a owl:DatatypeProperty ; rdfs:label "result" .
+t2d:vignette    a owl:DatatypeProperty ; rdfs:label "vignette" .
+t2d:shortDescription a owl:AnnotationProperty ; rdfs:label "short description (EO-Explain)" ;
+    rdfs:comment "One-line description written for this project; EO's own definitions stay in skos:definition." .
+t2d:generatedBy a owl:DatatypeProperty ; rdfs:label "verbalised by" .
+
+# ---------------------------------------------------------------------------
+# One-line descriptions of the fifteen EO explanation types (our wording, after
+# Chari et al. 2024, Tables 2-3).  EO 3.0.0 has no skos:definition for the
+# impact, fairness, responsibility and safety-and-performance classes.
+# ---------------------------------------------------------------------------
+eo:CaseBasedExplanation      t2d:shortDescription "Points to actual prior cases that resemble the current one." .
+eo:ContextualExplanation     t2d:shortDescription "Refers to information about the user, the situation or the wider environment, beyond the explicit inputs and output." .
+eo:ContrastiveExplanation    t2d:shortDescription "Answers 'why this output instead of that one' by contrasting the facts behind the output with the foil behind the alternative." .
+eo:CounterfactualExplanation t2d:shortDescription "Says what the output would have been with a different set of inputs." .
+eo:EverydayExplanation       t2d:shortDescription "Appeals to general, real-world understanding and practical experience rather than formal evidence." .
+eo:scientificExplanation     t2d:shortDescription "Cites the results of rigorous scientific methods: studies, measurements, biological mechanisms." .
+eo:SimulationBasedExplanation t2d:shortDescription "Imitates the system or process to show what results would emerge if the recommendation were followed." .
+eo:StatisticalExplanation    t2d:shortDescription "Gives numerical evidence on how likely an outcome is, based on data about comparable cases." .
+eo:TraceBasedExplanation     t2d:shortDescription "Shows the sequence of reasoning steps the system executed to reach the result." .
+eo:DataExplanation           t2d:shortDescription "States which data were used for the decision and how they were used." .
+eo:RationaleExplanation      t2d:shortDescription "Gives the reasons that led to the decision, in an accessible way." .
+eo:SafetyAndPerformanceExplanation t2d:shortDescription "Describes what was done to make the system accurate, reliable, secure and robust." .
+eo:ImpactExplanation         t2d:shortDescription "Describes the consequences that the recommendation may have for the individual or for others." .
+eo:FairnessExplanation       t2d:shortDescription "Describes what was done to make the decision unbiased and equitable across groups." .
+eo:ResponsibilityExplanation t2d:shortDescription "Says who developed, manages and answers for the system, and whom to contact for human review." .

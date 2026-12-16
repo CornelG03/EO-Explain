@@ -1,0 +1,365 @@
+# ---------------------------------------------------------------------------
+# EO-Explain knowledge base: drug classes, guideline rules, evidence.
+#
+# IMPORTANT: this is a deliberately SIMPLIFIED, ILLUSTRATIVE encoding made for
+# a university course project.  It is not a complete or validated rendering of
+# any guideline and MUST NOT be used to make treatment decisions.
+#
+# Sources
+#   * ADA Professional Practice Committee. 9. Pharmacologic Approaches to
+#     Glycemic Treatment: Standards of Care in Diabetes-2026.
+#     Diabetes Care 2026;49(Suppl. 1):S183-S215. doi:10.2337/dc26-S009
+#   * Primary publications of the trials listed under "Evidence".
+# The numeric weights (t2d:weight) are a design choice of this prototype that
+# turns the guideline's priorities into a transparent ranking; they are NOT
+# part of the guideline.
+# ---------------------------------------------------------------------------
+@prefix t2d:  <http://example.org/eo-explain/t2d#> .
+@prefix kb:   <http://example.org/eo-explain/kb#> .
+@prefix eo:   <https://purl.org/heals/eo#> .
+@prefix eo1:  <http://purl.org/heals/eo#> .
+@prefix ep:   <http://linkedu.eu/dedalo/explanationPattern.owl#> .
+@prefix sio:  <http://semanticscience.org/resource/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# =============================================================== features
+t2d:age a t2d:ClinicalFeature ; rdfs:label "age" ; t2d:featureKey "age" ; t2d:unit "years" ; t2d:valueType "number" ;
+    skos:altLabel "years old", "year old", "aged" .
+t2d:a1c a t2d:ClinicalFeature ; rdfs:label "HbA1c" ; t2d:featureKey "a1c" ; t2d:unit "%" ; t2d:valueType "number" ;
+    skos:altLabel "hba1c", "a1c", "glycated haemoglobin", "glycated hemoglobin", "glycosylated haemoglobin" .
+t2d:egfr a t2d:ClinicalFeature ; rdfs:label "eGFR" ; t2d:featureKey "egfr" ; t2d:unit "mL/min/1.73 m²" ; t2d:valueType "number" ;
+    skos:altLabel "egfr", "gfr", "glomerular filtration rate", "kidney function", "renal function" .
+t2d:bmi a t2d:ClinicalFeature ; rdfs:label "BMI" ; t2d:featureKey "bmi" ; t2d:unit "kg/m²" ; t2d:valueType "number" ;
+    skos:altLabel "bmi", "body mass index", "body-mass index" .
+t2d:ascvd a t2d:ClinicalFeature ; rdfs:label "established ASCVD or high cardiovascular risk" ; t2d:featureKey "ascvd" ; t2d:valueType "boolean" ;
+    skos:altLabel "ascvd", "atherosclerotic cardiovascular disease", "cardiovascular disease", "cvd", "cardiovascular risk",
+                  "coronary artery disease", "coronary disease", "myocardial infarction", "heart attack", "prior stroke" .
+t2d:hf a t2d:ClinicalFeature ; rdfs:label "heart failure" ; t2d:featureKey "hf" ; t2d:valueType "boolean" ;
+    skos:altLabel "heart failure", "hfref", "hfpef", "cardiac failure" .
+t2d:albuminuria a t2d:ClinicalFeature ; rdfs:label "albuminuria" ; t2d:featureKey "albuminuria" ; t2d:valueType "boolean" ;
+    skos:altLabel "albuminuria", "proteinuria", "albumin in the urine" .
+t2d:ckd a t2d:ClinicalFeature ; rdfs:label "chronic kidney disease" ; t2d:featureKey "ckd" ; t2d:valueType "boolean" ;
+    rdfs:comment "Derived by the system: eGFR < 60 or albuminuria present." ;
+    skos:altLabel "ckd", "chronic kidney disease", "kidney disease", "renal disease", "nephropathy" .
+t2d:mtcHistory a t2d:ClinicalFeature ; rdfs:label "personal or family history of medullary thyroid carcinoma / MEN2" ; t2d:featureKey "mtcHistory" ; t2d:valueType "boolean" ;
+    skos:altLabel "medullary thyroid", "thyroid carcinoma", "thyroid cancer", "mtc", "men2", "men 2" .
+t2d:pancreatitisHistory a t2d:ClinicalFeature ; rdfs:label "history of pancreatitis" ; t2d:featureKey "pancreatitisHistory" ; t2d:valueType "boolean" ;
+    skos:altLabel "pancreatitis" .
+t2d:costSensitive a t2d:ContextFeature ; rdfs:label "cost is a major concern" ; t2d:featureKey "costSensitive" ; t2d:valueType "boolean" ;
+    skos:altLabel "cost", "costs", "afford", "price", "expensive", "financial", "money", "insurance", "low income" .
+t2d:prefersOral a t2d:ContextFeature ; rdfs:label "prefers oral treatment (wants to avoid injections)" ; t2d:featureKey "prefersOral" ; t2d:valueType "boolean" ;
+    skos:altLabel "prefers tablets", "preferred tablets", "prefers oral", "preferred oral", "prefers pills", "preferred pills",
+                  "avoid injections", "afraid of needles", "fear of needles", "needle phobia" .
+t2d:hypoglycemiaConcern a t2d:ContextFeature ; rdfs:label "hypoglycaemia would be especially dangerous (e.g. lives alone)" ; t2d:featureKey "hypoglycemiaConcern" ; t2d:valueType "boolean" ;
+    skos:altLabel "lives alone", "living alone", "lived alone", "hypoglycaemia concern", "hypoglycemia concern", "risk of hypoglycaemia", "risk of hypoglycemia" .
+
+# ============================================================ drug classes
+kb:MET a t2d:DrugClass ; t2d:article "" ; rdfs:label "metformin" ; skos:notation "MET" ;
+    skos:altLabel "metformin", "biguanide", "glucophage" ;
+    t2d:route "oral" ; t2d:cost "low" ; t2d:hypoglycemiaRisk "low" ; t2d:weightEffect "neutral" ; t2d:efficacy "high" ; t2d:tieBreak 1 .
+kb:SGLT2I a t2d:DrugClass ; t2d:article "an" ; rdfs:label "SGLT2 inhibitor" ; skos:notation "SGLT2I" ;
+    skos:altLabel "sglt2 inhibitor", "sglt2 inhibitors", "sglt-2 inhibitor", "sglt2i", "sglt-2i", "sglt2", "gliflozin" ;
+    t2d:memberDrug "empagliflozin", "dapagliflozin", "canagliflozin" ;
+    t2d:route "oral" ; t2d:cost "high" ; t2d:hypoglycemiaRisk "low" ; t2d:weightEffect "loss" ; t2d:efficacy "intermediate to high" ; t2d:tieBreak 2 .
+kb:GLP1RA a t2d:DrugClass ; t2d:article "a" ; rdfs:label "GLP-1 receptor agonist" ; skos:notation "GLP1RA" ;
+    skos:altLabel "glp-1 receptor agonist", "glp-1 receptor agonists", "glp1 receptor agonist", "glp-1 ra", "glp1 ra", "glp-1ra", "glp1ra", "glp-1", "glp1" ;
+    t2d:memberDrug "semaglutide", "liraglutide", "dulaglutide" ;
+    t2d:route "injectable" ; t2d:cost "high" ; t2d:hypoglycemiaRisk "low" ; t2d:weightEffect "loss" ; t2d:efficacy "high to very high" ; t2d:tieBreak 3 .
+kb:DPP4I a t2d:DrugClass ; t2d:article "a" ; rdfs:label "DPP-4 inhibitor" ; skos:notation "DPP4I" ;
+    skos:altLabel "dpp-4 inhibitor", "dpp-4 inhibitors", "dpp4 inhibitor", "dpp-4i", "dpp4i", "dpp-4", "dpp4", "gliptin" ;
+    t2d:memberDrug "sitagliptin", "linagliptin" ;
+    t2d:route "oral" ; t2d:cost "high" ; t2d:hypoglycemiaRisk "low" ; t2d:weightEffect "neutral" ; t2d:efficacy "intermediate" ; t2d:tieBreak 4 .
+kb:SU a t2d:DrugClass ; t2d:article "a" ; rdfs:label "sulfonylurea" ; skos:notation "SU" ;
+    skos:altLabel "sulfonylurea", "sulfonylureas", "sulphonylurea", "sulphonylureas" ;
+    t2d:memberDrug "glimepiride", "glipizide", "gliclazide" ;
+    t2d:route "oral" ; t2d:cost "low" ; t2d:hypoglycemiaRisk "high" ; t2d:weightEffect "gain" ; t2d:efficacy "high" ; t2d:tieBreak 5 .
+kb:TZD a t2d:DrugClass ; t2d:article "a" ; rdfs:label "thiazolidinedione (pioglitazone)" ; skos:notation "TZD" ;
+    skos:altLabel "thiazolidinedione", "thiazolidinediones", "tzd", "glitazone" ;
+    t2d:memberDrug "pioglitazone" ;
+    t2d:route "oral" ; t2d:cost "low" ; t2d:hypoglycemiaRisk "low" ; t2d:weightEffect "gain" ; t2d:efficacy "high" ; t2d:tieBreak 6 .
+kb:INS a t2d:DrugClass ; t2d:article "" ; rdfs:label "basal insulin" ; skos:notation "INS" ;
+    skos:altLabel "basal insulin", "insulin", "insulin glargine", "insulin degludec" ;
+    t2d:route "injectable" ; t2d:cost "low to high" ; t2d:hypoglycemiaRisk "high" ; t2d:weightEffect "gain" ; t2d:efficacy "high to very high" ; t2d:tieBreak 7 .
+
+# ================================================================= sources
+kb:ADA_SOC_2026_S9 a t2d:KnowledgeSource ;
+    rdfs:label "ADA Standards of Care in Diabetes-2026, Section 9" ;
+    t2d:citation "American Diabetes Association Professional Practice Committee. 9. Pharmacologic Approaches to Glycemic Treatment: Standards of Care in Diabetes-2026. Diabetes Care 2026;49(Suppl. 1):S183-S215. doi:10.2337/dc26-S009" .
+kb:GLP1RA_LABEL a t2d:KnowledgeSource ;
+    rdfs:label "GLP-1 receptor agonist prescribing information (boxed warning)" ;
+    t2d:citation "U.S. prescribing information of long-acting GLP-1 receptor agonists: boxed warning on thyroid C-cell tumours; contraindicated with a personal or family history of medullary thyroid carcinoma or MEN 2." .
+kb:PROTOTYPE_DESIGN a t2d:KnowledgeSource ;
+    rdfs:label "EO-Explain prototype design choice" ;
+    t2d:citation "Operationalisation chosen for this prototype; not a guideline statement." .
+
+# ================================================================ evidence
+kb:EMPA_REG a t2d:ClinicalTrial ; rdfs:label "EMPA-REG OUTCOME" ;
+    t2d:citation "Zinman B, et al. Empagliflozin, cardiovascular outcomes, and mortality in type 2 diabetes. N Engl J Med 2015." ;
+    t2d:participants 7020 ; t2d:population "type 2 diabetes with established cardiovascular disease" .
+kb:F_EMPA_REG a t2d:TrialFinding ; rdfs:label "Empagliflozin lowered major adverse cardiovascular events (HR 0.86, 95% CI 0.74-0.99)" ;
+    prov:wasGeneratedBy kb:EMPA_REG ; t2d:aboutDrugClass kb:SGLT2I ;
+    t2d:result "3-point MACE: hazard ratio 0.86 (95% CI 0.74-0.99) versus placebo" .
+
+kb:LEADER a t2d:ClinicalTrial ; rdfs:label "LEADER" ;
+    t2d:citation "Marso SP, et al. Liraglutide and cardiovascular outcomes in type 2 diabetes. N Engl J Med 2016." ;
+    t2d:participants 9340 ; t2d:population "type 2 diabetes at high cardiovascular risk" .
+kb:F_LEADER a t2d:TrialFinding ; rdfs:label "Liraglutide lowered major adverse cardiovascular events (HR 0.87, 95% CI 0.78-0.97)" ;
+    prov:wasGeneratedBy kb:LEADER ; t2d:aboutDrugClass kb:GLP1RA ;
+    t2d:result "3-point MACE: hazard ratio 0.87 (95% CI 0.78-0.97) versus placebo" .
+
+kb:SUSTAIN6 a t2d:ClinicalTrial ; rdfs:label "SUSTAIN-6" ;
+    t2d:citation "Marso SP, et al. Semaglutide and cardiovascular outcomes in patients with type 2 diabetes. N Engl J Med 2016." ;
+    t2d:participants 3297 ; t2d:population "type 2 diabetes at high cardiovascular risk" .
+kb:F_SUSTAIN6 a t2d:TrialFinding ; rdfs:label "Semaglutide lowered major adverse cardiovascular events (HR 0.74, 95% CI 0.58-0.95)" ;
+    prov:wasGeneratedBy kb:SUSTAIN6 ; t2d:aboutDrugClass kb:GLP1RA ;
+    t2d:result "3-point MACE: hazard ratio 0.74 (95% CI 0.58-0.95) versus placebo" .
+
+kb:DAPA_HF a t2d:ClinicalTrial ; rdfs:label "DAPA-HF" ;
+    t2d:citation "McMurray JJV, et al. Dapagliflozin in patients with heart failure and reduced ejection fraction. N Engl J Med 2019." ;
+    t2d:participants 4744 ; t2d:population "heart failure with reduced ejection fraction, with or without type 2 diabetes" .
+kb:F_DAPA_HF a t2d:TrialFinding ; rdfs:label "Dapagliflozin lowered worsening heart failure or cardiovascular death (HR 0.74, 95% CI 0.65-0.85)" ;
+    prov:wasGeneratedBy kb:DAPA_HF ; t2d:aboutDrugClass kb:SGLT2I ;
+    t2d:result "worsening heart failure or cardiovascular death: hazard ratio 0.74 (95% CI 0.65-0.85) versus placebo" .
+
+kb:CREDENCE a t2d:ClinicalTrial ; rdfs:label "CREDENCE" ;
+    t2d:citation "Perkovic V, et al. Canagliflozin and renal outcomes in type 2 diabetes and nephropathy. N Engl J Med 2019." ;
+    t2d:participants 4401 ; t2d:population "type 2 diabetes with albuminuric chronic kidney disease" .
+kb:F_CREDENCE a t2d:TrialFinding ; rdfs:label "Canagliflozin lowered the composite kidney outcome (HR 0.70, 95% CI 0.59-0.82)" ;
+    prov:wasGeneratedBy kb:CREDENCE ; t2d:aboutDrugClass kb:SGLT2I ;
+    t2d:result "end-stage kidney disease, doubling of serum creatinine, or renal or cardiovascular death: hazard ratio 0.70 (95% CI 0.59-0.82) versus placebo" .
+
+kb:DAPA_CKD a t2d:ClinicalTrial ; rdfs:label "DAPA-CKD" ;
+    t2d:citation "Heerspink HJL, et al. Dapagliflozin in patients with chronic kidney disease. N Engl J Med 2020." ;
+    t2d:participants 4304 ; t2d:population "chronic kidney disease with albuminuria, with or without type 2 diabetes" .
+kb:F_DAPA_CKD a t2d:TrialFinding ; rdfs:label "Dapagliflozin lowered the composite kidney outcome (HR 0.61, 95% CI 0.51-0.72)" ;
+    prov:wasGeneratedBy kb:DAPA_CKD ; t2d:aboutDrugClass kb:SGLT2I ;
+    t2d:result "sustained eGFR decline of at least 50%, end-stage kidney disease, or renal or cardiovascular death: hazard ratio 0.61 (95% CI 0.51-0.72) versus placebo" .
+
+kb:FLOW a t2d:ClinicalTrial ; rdfs:label "FLOW" ;
+    t2d:citation "Perkovic V, et al. Effects of semaglutide on chronic kidney disease in patients with type 2 diabetes. N Engl J Med 2024." ;
+    t2d:participants 3533 ; t2d:population "type 2 diabetes with chronic kidney disease" .
+kb:F_FLOW a t2d:TrialFinding ; rdfs:label "Semaglutide lowered major kidney disease events (HR 0.76, 95% CI 0.66-0.88)" ;
+    prov:wasGeneratedBy kb:FLOW ; t2d:aboutDrugClass kb:GLP1RA ;
+    t2d:result "kidney failure, sustained eGFR decline of at least 50%, or renal or cardiovascular death: hazard ratio 0.76 (95% CI 0.66-0.88) versus placebo" .
+
+kb:UKPDS34 a t2d:ClinicalTrial ; rdfs:label "UKPDS 34" ;
+    t2d:citation "UK Prospective Diabetes Study (UKPDS) Group. Effect of intensive blood-glucose control with metformin on complications in overweight patients with type 2 diabetes (UKPDS 34). Lancet 1998;352:854-865." ;
+    t2d:participants 1704 ; t2d:population "overweight adults with newly diagnosed type 2 diabetes (342 allocated to metformin)" .
+kb:F_UKPDS34 a t2d:TrialFinding ; rdfs:label "Metformin lowered any diabetes-related endpoint by 32% (95% CI 13-47) versus conventional therapy" ;
+    prov:wasGeneratedBy kb:UKPDS34 ; t2d:aboutDrugClass kb:MET ;
+    t2d:result "any diabetes-related endpoint: 32% risk reduction (95% CI 13-47); all-cause mortality: 36% risk reduction (95% CI 9-55), versus conventional (diet-based) therapy" .
+
+kb:STEP2 a t2d:ClinicalTrial ; rdfs:label "STEP 2" ;
+    t2d:citation "Davies M, et al. Semaglutide 2.4 mg once a week in adults with overweight or obesity, and type 2 diabetes (STEP 2). Lancet 2021." ;
+    t2d:participants 1210 ; t2d:population "adults with type 2 diabetes and overweight or obesity" .
+kb:F_STEP2 a t2d:TrialFinding ; rdfs:label "Semaglutide 2.4 mg reduced body weight by 9.6% versus 3.4% with placebo at 68 weeks" ;
+    prov:wasGeneratedBy kb:STEP2 ; t2d:aboutDrugClass kb:GLP1RA ;
+    t2d:result "mean change in body weight at week 68: -9.6% with semaglutide 2.4 mg versus -3.4% with placebo" .
+
+# ====================================================== mechanisms of action
+kb:Pharmacology a eo:ScientificMethod ; rdfs:label "pharmacological and physiological research" .
+
+kb:M_MET a t2d:MechanismOfAction ; t2d:aboutDrugClass kb:MET ; prov:wasGeneratedBy kb:Pharmacology ;
+    rdfs:label "Metformin lowers hepatic glucose production and improves insulin sensitivity; it does not stimulate insulin secretion, which is why it rarely causes hypoglycaemia on its own." .
+kb:M_SGLT2I a t2d:MechanismOfAction ; t2d:aboutDrugClass kb:SGLT2I ; prov:wasGeneratedBy kb:Pharmacology ;
+    rdfs:label "SGLT2 inhibitors block the sodium-glucose cotransporter 2 in the proximal renal tubule, so less filtered glucose is reabsorbed and it is excreted in the urine; the accompanying natriuresis and lower intraglomerular pressure are the proposed basis of the heart-failure and kidney benefits." .
+kb:M_GLP1RA a t2d:MechanismOfAction ; t2d:aboutDrugClass kb:GLP1RA ; prov:wasGeneratedBy kb:Pharmacology ;
+    rdfs:label "GLP-1 receptor agonists mimic the incretin hormone GLP-1: they increase insulin secretion and suppress glucagon in a glucose-dependent way, slow gastric emptying and increase satiety, which lowers glucose and body weight with little hypoglycaemia." .
+kb:M_DPP4I a t2d:MechanismOfAction ; t2d:aboutDrugClass kb:DPP4I ; prov:wasGeneratedBy kb:Pharmacology ;
+    rdfs:label "DPP-4 inhibitors block the enzyme that degrades the body's own incretins (GLP-1 and GIP), modestly raising glucose-dependent insulin secretion." .
+kb:M_SU a t2d:MechanismOfAction ; t2d:aboutDrugClass kb:SU ; prov:wasGeneratedBy kb:Pharmacology ;
+    rdfs:label "Sulfonylureas close ATP-sensitive potassium channels on pancreatic beta cells and so trigger insulin release regardless of the glucose level, which explains both their efficacy and their hypoglycaemia risk." .
+kb:M_TZD a t2d:MechanismOfAction ; t2d:aboutDrugClass kb:TZD ; prov:wasGeneratedBy kb:Pharmacology ;
+    rdfs:label "Thiazolidinediones activate the nuclear receptor PPAR-gamma and improve insulin sensitivity in fat and muscle; the same pathway promotes fluid retention." .
+kb:M_INS a t2d:MechanismOfAction ; t2d:aboutDrugClass kb:INS ; prov:wasGeneratedBy kb:Pharmacology ;
+    rdfs:label "Basal insulin supplements the body's own insulin, suppressing hepatic glucose production between meals and overnight; its effect is dose-dependent and not glucose-dependent, hence the hypoglycaemia risk." .
+
+# ============================================== consequences (impact knowledge)
+kb:C_MET_1 a t2d:Benefit ; t2d:aboutDrugClass kb:MET ; rdfs:label "Low cost and decades of safety experience." .
+kb:C_MET_2 a t2d:Benefit ; t2d:aboutDrugClass kb:MET ; rdfs:label "Low risk of hypoglycaemia when used alone; weight neutral." .
+kb:C_MET_3 a t2d:Risk ; t2d:aboutDrugClass kb:MET ; rdfs:label "Gastrointestinal side effects (nausea, diarrhoea) are common at the start." .
+kb:C_MET_4 a t2d:Risk ; t2d:aboutDrugClass kb:MET ; rdfs:label "Long-term use is associated with vitamin B12 deficiency, so periodic testing is advised." .
+
+kb:C_SGLT2I_1 a t2d:Benefit ; t2d:aboutDrugClass kb:SGLT2I ; rdfs:label "Reduces heart-failure hospitalisation and slows progression of chronic kidney disease; agents with proven benefit lower cardiovascular events." .
+kb:C_SGLT2I_2 a t2d:Benefit ; t2d:aboutDrugClass kb:SGLT2I ; rdfs:label "Low risk of hypoglycaemia and modest weight loss; taken as a daily tablet." .
+kb:C_SGLT2I_3 a t2d:Risk ; t2d:aboutDrugClass kb:SGLT2I ; rdfs:label "Genital mycotic infections are more frequent." .
+kb:C_SGLT2I_4 a t2d:Risk ; t2d:aboutDrugClass kb:SGLT2I ; rdfs:label "Rare diabetic ketoacidosis (sometimes with near-normal glucose) and volume depletion; the drug should be paused during acute illness or before major surgery." .
+kb:C_SGLT2I_5 a t2d:Risk ; t2d:aboutDrugClass kb:SGLT2I ; rdfs:label "High cost; glucose lowering weakens as kidney function falls (minimal below an eGFR of 45)." .
+
+kb:C_GLP1RA_1 a t2d:Benefit ; t2d:aboutDrugClass kb:GLP1RA ; rdfs:label "Agents with proven benefit lower cardiovascular events and slow kidney disease progression." .
+kb:C_GLP1RA_2 a t2d:Benefit ; t2d:aboutDrugClass kb:GLP1RA ; rdfs:label "Substantial weight loss and strong glucose lowering with a low risk of hypoglycaemia." .
+kb:C_GLP1RA_3 a t2d:Risk ; t2d:aboutDrugClass kb:GLP1RA ; rdfs:label "Nausea, vomiting and other gastrointestinal effects are common, especially during dose escalation." .
+kb:C_GLP1RA_4 a t2d:Risk ; t2d:aboutDrugClass kb:GLP1RA ; rdfs:label "Mostly given by injection; high cost; pancreatitis and gallbladder disease have been reported." .
+
+kb:C_DPP4I_1 a t2d:Benefit ; t2d:aboutDrugClass kb:DPP4I ; rdfs:label "Well tolerated, weight neutral, low risk of hypoglycaemia." .
+kb:C_DPP4I_2 a t2d:Risk ; t2d:aboutDrugClass kb:DPP4I ; rdfs:label "Only intermediate glucose lowering and no demonstrated cardiovascular or kidney benefit; high cost." .
+
+kb:C_SU_1 a t2d:Benefit ; t2d:aboutDrugClass kb:SU ; rdfs:label "Low cost and strong glucose lowering." .
+kb:C_SU_2 a t2d:Risk ; t2d:aboutDrugClass kb:SU ; rdfs:label "Hypoglycaemia, which is more dangerous in older or frail people and in those living alone." .
+kb:C_SU_3 a t2d:Risk ; t2d:aboutDrugClass kb:SU ; rdfs:label "Weight gain." .
+
+kb:C_TZD_1 a t2d:Benefit ; t2d:aboutDrugClass kb:TZD ; rdfs:label "Low cost, durable glucose lowering, low risk of hypoglycaemia." .
+kb:C_TZD_2 a t2d:Risk ; t2d:aboutDrugClass kb:TZD ; rdfs:label "Fluid retention and a higher risk of heart failure; weight gain; higher fracture risk." .
+
+kb:C_INS_1 a t2d:Benefit ; t2d:aboutDrugClass kb:INS ; rdfs:label "The most potent glucose lowering; works at any HbA1c and quickly relieves symptoms of severe hyperglycaemia." .
+kb:C_INS_2 a t2d:Risk ; t2d:aboutDrugClass kb:INS ; rdfs:label "Hypoglycaemia and weight gain." .
+kb:C_INS_3 a t2d:Risk ; t2d:aboutDrugClass kb:INS ; rdfs:label "Daily injections, dose titration and more glucose monitoring add to the treatment burden." .
+
+# ============================================ practice pearls (experiential)
+kb:PEARL_MET_1 a t2d:PracticePearl ; t2d:aboutDrugClass kb:MET ; rdfs:label "Start low and go slow: begin with a small dose, take it with meals and increase gradually (or use the extended-release form) to limit stomach upset." .
+kb:PEARL_MET_2 a t2d:PracticePearl ; t2d:aboutDrugClass kb:MET ; rdfs:label "Re-check kidney function at least yearly: the dose is reduced below an eGFR of 45 and the drug is stopped below 30." .
+kb:PEARL_SGLT2I_1 a t2d:PracticePearl ; t2d:aboutDrugClass kb:SGLT2I ; rdfs:label "Teach the sick-day rule: pause the tablet during acute illness with poor fluid intake and before major surgery, to lower the risk of ketoacidosis." .
+kb:PEARL_SGLT2I_2 a t2d:PracticePearl ; t2d:aboutDrugClass kb:SGLT2I ; rdfs:label "Mention genital hygiene and the signs of a yeast infection at the first prescription; a small early dip in eGFR usually stabilises." .
+kb:PEARL_GLP1RA_1 a t2d:PracticePearl ; t2d:aboutDrugClass kb:GLP1RA ; rdfs:label "Escalate the dose step by step and advise smaller meals; the nausea usually settles within weeks." .
+kb:PEARL_GLP1RA_2 a t2d:PracticePearl ; t2d:aboutDrugClass kb:GLP1RA ; rdfs:label "When adding it to insulin or a sulfonylurea, reassess their doses to avoid hypoglycaemia." .
+kb:PEARL_DPP4I_1 a t2d:PracticePearl ; t2d:aboutDrugClass kb:DPP4I ; rdfs:label "Do not combine with a GLP-1 receptor agonist: the two act on the same pathway and the combination adds no glucose lowering." .
+kb:PEARL_SU_1 a t2d:PracticePearl ; t2d:aboutDrugClass kb:SU ; rdfs:label "Use the lowest effective dose and warn about hypoglycaemia after a missed meal; be especially careful in older adults." .
+kb:PEARL_TZD_1 a t2d:PracticePearl ; t2d:aboutDrugClass kb:TZD ; rdfs:label "Watch for ankle swelling and weight gain after starting, and do not use it in someone with heart failure." .
+kb:PEARL_INS_1 a t2d:PracticePearl ; t2d:aboutDrugClass kb:INS ; rdfs:label "Start with a low basal dose, titrate to the fasting glucose, and make sure the person can recognise and treat hypoglycaemia." .
+
+# =================================================================== rules
+# --- indication rules ------------------------------------------------------
+kb:R_BASE a t2d:IndicationRule ; t2d:ruleId "R-BASE" ; t2d:order 1 ;
+    rdfs:label "Metformin is an effective, inexpensive agent with long safety experience" ;
+    t2d:reason "metformin is an effective, low-cost option with a long safety record, and a reasonable starting agent when no compelling indication points elsewhere" ;
+    t2d:adjusts [ t2d:drugClass kb:MET ; t2d:weight 1.5 ] ;
+    t2d:source kb:ADA_SOC_2026_S9 ; t2d:recommendationNumber "narrative text on metformin" ;
+    t2d:supportedBy kb:F_UKPDS34 .
+
+kb:R_ASCVD a t2d:IndicationRule ; t2d:ruleId "R-ASCVD" ; t2d:order 2 ;
+    rdfs:label "Established or high risk of ASCVD: include a GLP-1 RA and/or SGLT2 inhibitor with proven cardiovascular benefit, independent of HbA1c" ;
+    t2d:reason "the patient has established atherosclerotic cardiovascular disease or high cardiovascular risk, for which an agent with proven cardiovascular benefit is recommended regardless of HbA1c" ;
+    t2d:when [ t2d:onFeature t2d:ascvd ; t2d:operator "eq" ; t2d:value true ] ;
+    t2d:adjusts [ t2d:drugClass kb:SGLT2I ; t2d:weight 3.0 ] , [ t2d:drugClass kb:GLP1RA ; t2d:weight 3.0 ] ;
+    t2d:source kb:ADA_SOC_2026_S9 ; t2d:recommendationNumber "9.7" ; t2d:evidenceGrade "A" ;
+    t2d:supportedBy kb:F_EMPA_REG , kb:F_LEADER , kb:F_SUSTAIN6 .
+
+kb:R_HF a t2d:IndicationRule ; t2d:ruleId "R-HF" ; t2d:order 3 ;
+    rdfs:label "Heart failure (reduced or preserved ejection fraction): use an SGLT2 inhibitor, independent of HbA1c" ;
+    t2d:reason "the patient has heart failure, for which an SGLT2 inhibitor is recommended to prevent heart-failure hospitalisation regardless of HbA1c" ;
+    t2d:when [ t2d:onFeature t2d:hf ; t2d:operator "eq" ; t2d:value true ] ;
+    t2d:adjusts [ t2d:drugClass kb:SGLT2I ; t2d:weight 4.0 ] ;
+    t2d:source kb:ADA_SOC_2026_S9 ; t2d:recommendationNumber "9.8" ; t2d:evidenceGrade "A" ;
+    t2d:supportedBy kb:F_DAPA_HF .
+
+kb:R_CKD a t2d:IndicationRule ; t2d:ruleId "R-CKD" ; t2d:order 4 ;
+    rdfs:label "Chronic kidney disease (eGFR 20-60 and/or albuminuria): use an SGLT2 inhibitor or a GLP-1 RA with proven benefit to slow progression" ;
+    t2d:reason "the patient has chronic kidney disease (eGFR below 60 or albuminuria) with an eGFR of at least 20, for which an SGLT2 inhibitor or a GLP-1 receptor agonist with proven benefit is recommended to slow kidney disease progression" ;
+    t2d:when [ t2d:onFeature t2d:ckd ; t2d:operator "eq" ; t2d:value true ] ,
+             [ t2d:onFeature t2d:egfr ; t2d:operator "ge" ; t2d:value 20 ] ;
+    t2d:adjusts [ t2d:drugClass kb:SGLT2I ; t2d:weight 3.0 ] , [ t2d:drugClass kb:GLP1RA ; t2d:weight 3.0 ] ;
+    t2d:source kb:ADA_SOC_2026_S9 ; t2d:recommendationNumber "9.10" ; t2d:evidenceGrade "A" ;
+    t2d:supportedBy kb:F_CREDENCE , kb:F_DAPA_CKD , kb:F_FLOW .
+
+kb:R_CKD_ADV a t2d:IndicationRule ; t2d:ruleId "R-CKD-ADV" ; t2d:order 5 ;
+    rdfs:label "Advanced CKD (eGFR below 30): a GLP-1 RA is preferred (lower hypoglycaemia risk, cardiovascular benefit)" ;
+    t2d:reason "kidney function is severely reduced (eGFR below 30), where a GLP-1 receptor agonist is the preferred glucose-lowering agent" ;
+    t2d:when [ t2d:onFeature t2d:egfr ; t2d:operator "lt" ; t2d:value 30 ] ;
+    t2d:adjusts [ t2d:drugClass kb:GLP1RA ; t2d:weight 3.0 ] ;
+    t2d:source kb:ADA_SOC_2026_S9 ; t2d:recommendationNumber "9.11" ; t2d:evidenceGrade "B" .
+
+kb:R_WEIGHT a t2d:IndicationRule ; t2d:ruleId "R-WEIGHT" ; t2d:order 6 ;
+    rdfs:label "Obesity (BMI 30 or above): favour an agent with high weight-loss efficacy" ;
+    t2d:reason "the patient has obesity (BMI of 30 or above), and weight management is a treatment goal that favours an agent with high weight-loss efficacy" ;
+    t2d:when [ t2d:onFeature t2d:bmi ; t2d:operator "ge" ; t2d:value 30 ] ;
+    t2d:adjusts [ t2d:drugClass kb:GLP1RA ; t2d:weight 2.0 ] ;
+    t2d:source kb:ADA_SOC_2026_S9 ; t2d:recommendationNumber "9.5 and 9.19" ; t2d:evidenceGrade "A" ;
+    t2d:supportedBy kb:F_STEP2 .
+
+kb:R_INSULIN a t2d:IndicationRule ; t2d:ruleId "R-INSULIN" ; t2d:order 7 ;
+    rdfs:label "Very high HbA1c (above 10%): consider insulin" ;
+    t2d:reason "HbA1c is above 10%, a level of hyperglycaemia at which insulin should be considered" ;
+    t2d:when [ t2d:onFeature t2d:a1c ; t2d:operator "gt" ; t2d:value 10 ] ;
+    t2d:adjusts [ t2d:drugClass kb:INS ; t2d:weight 3.0 ] ;
+    t2d:source kb:ADA_SOC_2026_S9 ; t2d:recommendationNumber "9.20" ; t2d:evidenceGrade "E" .
+
+# --- context rules (person-centred factors, ADA Rec. 9.5) --------------------
+kb:CX_COST a t2d:ContextRule ; t2d:ruleId "CX-COST" ; t2d:order 8 ;
+    rdfs:label "Cost is a major concern: favour low-cost agents" ;
+    t2d:reason "cost is a major concern for this patient, which favours low-cost agents and counts against expensive ones" ;
+    t2d:when [ t2d:onFeature t2d:costSensitive ; t2d:operator "eq" ; t2d:value true ] ;
+    t2d:adjusts [ t2d:drugClass kb:MET ; t2d:weight 1.0 ] , [ t2d:drugClass kb:SU ; t2d:weight 1.0 ] , [ t2d:drugClass kb:TZD ; t2d:weight 0.5 ] ,
+                [ t2d:drugClass kb:SGLT2I ; t2d:weight -0.5 ] , [ t2d:drugClass kb:GLP1RA ; t2d:weight -0.5 ] , [ t2d:drugClass kb:DPP4I ; t2d:weight -0.5 ] ;
+    t2d:source kb:ADA_SOC_2026_S9 ; t2d:recommendationNumber "9.5" ; t2d:evidenceGrade "E" .
+
+kb:CX_ORAL a t2d:ContextRule ; t2d:ruleId "CX-ORAL" ; t2d:order 9 ;
+    rdfs:label "Patient prefers oral treatment: injectable agents count less" ;
+    t2d:reason "the patient prefers tablets and wants to avoid injections, which counts against injectable agents" ;
+    t2d:when [ t2d:onFeature t2d:prefersOral ; t2d:operator "eq" ; t2d:value true ] ;
+    t2d:adjusts [ t2d:drugClass kb:GLP1RA ; t2d:weight -1.0 ] , [ t2d:drugClass kb:INS ; t2d:weight -1.0 ] ;
+    t2d:source kb:ADA_SOC_2026_S9 ; t2d:recommendationNumber "9.5" ; t2d:evidenceGrade "E" .
+
+kb:CX_HYPO a t2d:ContextRule ; t2d:ruleId "CX-HYPO" ; t2d:order 10 ;
+    rdfs:label "Hypoglycaemia would be especially dangerous: avoid agents that cause it" ;
+    t2d:reason "hypoglycaemia would be especially dangerous for this patient (for example because they live alone), which counts against agents that cause it" ;
+    t2d:when [ t2d:onFeature t2d:hypoglycemiaConcern ; t2d:operator "eq" ; t2d:value true ] ;
+    t2d:adjusts [ t2d:drugClass kb:SU ; t2d:weight -2.0 ] , [ t2d:drugClass kb:INS ; t2d:weight -1.5 ] ;
+    t2d:source kb:ADA_SOC_2026_S9 ; t2d:recommendationNumber "9.5" ; t2d:evidenceGrade "E" .
+
+kb:CX_AGE a t2d:ContextRule ; t2d:ruleId "CX-AGE" ; t2d:order 11 ;
+    rdfs:label "Age 75 or above: older adults are more vulnerable to hypoglycaemia" ;
+    t2d:reason "the patient is 75 or older, and older adults are more vulnerable to hypoglycaemia, which counts against agents that cause it" ;
+    t2d:when [ t2d:onFeature t2d:age ; t2d:operator "ge" ; t2d:value 75 ] ;
+    t2d:adjusts [ t2d:drugClass kb:SU ; t2d:weight -1.0 ] , [ t2d:drugClass kb:INS ; t2d:weight -0.5 ] ;
+    t2d:source kb:PROTOTYPE_DESIGN ; t2d:recommendationNumber "applies the hypoglycaemia-risk factor of ADA Rec. 9.5 to older adults" .
+
+# --- exclusion rules ---------------------------------------------------------
+kb:X_MET_30 a t2d:ExclusionRule ; t2d:ruleId "X-MET-30" ; t2d:order 12 ;
+    rdfs:label "Metformin is contraindicated when eGFR is below 30" ;
+    t2d:reason "metformin is contraindicated at an eGFR below 30" ;
+    t2d:when [ t2d:onFeature t2d:egfr ; t2d:operator "lt" ; t2d:value 30 ] ;
+    t2d:excludes kb:MET ;
+    t2d:source kb:ADA_SOC_2026_S9 ; t2d:recommendationNumber "text on metformin and kidney function" .
+
+kb:X_MET_45 a t2d:ExclusionRule ; t2d:ruleId "X-MET-45" ; t2d:order 13 ;
+    rdfs:label "Metformin should not be started when eGFR is between 30 and 44" ;
+    t2d:reason "metformin should not be started at an eGFR below 45" ;
+    t2d:when [ t2d:onFeature t2d:egfr ; t2d:operator "ge" ; t2d:value 30 ] ,
+             [ t2d:onFeature t2d:egfr ; t2d:operator "lt" ; t2d:value 45 ] ;
+    t2d:excludes kb:MET ;
+    t2d:source kb:ADA_SOC_2026_S9 ; t2d:recommendationNumber "text on metformin and kidney function" .
+
+kb:X_SGLT2_20 a t2d:ExclusionRule ; t2d:ruleId "X-SGLT2-20" ; t2d:order 14 ;
+    rdfs:label "Starting an SGLT2 inhibitor is not supported when eGFR is below 20" ;
+    t2d:reason "starting an SGLT2 inhibitor is supported only at an eGFR of 20 or above" ;
+    t2d:when [ t2d:onFeature t2d:egfr ; t2d:operator "lt" ; t2d:value 20 ] ;
+    t2d:excludes kb:SGLT2I ;
+    t2d:source kb:ADA_SOC_2026_S9 ; t2d:recommendationNumber "text on SGLT2 inhibitors and kidney function" .
+
+kb:X_GLP1_MTC a t2d:ExclusionRule ; t2d:ruleId "X-GLP1-MTC" ; t2d:order 15 ;
+    rdfs:label "GLP-1 receptor agonists are contraindicated with a personal or family history of medullary thyroid carcinoma or MEN2" ;
+    t2d:reason "GLP-1 receptor agonists are contraindicated with a personal or family history of medullary thyroid carcinoma or MEN2" ;
+    t2d:when [ t2d:onFeature t2d:mtcHistory ; t2d:operator "eq" ; t2d:value true ] ;
+    t2d:excludes kb:GLP1RA ;
+    t2d:source kb:GLP1RA_LABEL ; t2d:recommendationNumber "boxed warning" .
+
+kb:X_GLP1_PANC a t2d:ExclusionRule ; t2d:ruleId "X-GLP1-PANC" ; t2d:order 16 ;
+    rdfs:label "GLP-1 receptor agonists should not be started in people at high risk of pancreatitis" ;
+    t2d:reason "GLP-1 receptor agonists should not be started in people at high risk of pancreatitis, such as those with a previous episode" ;
+    t2d:when [ t2d:onFeature t2d:pancreatitisHistory ; t2d:operator "eq" ; t2d:value true ] ;
+    t2d:excludes kb:GLP1RA ;
+    t2d:source kb:ADA_SOC_2026_S9 ; t2d:recommendationNumber "text on GLP-1 receptor agonist safety" .
+
+kb:X_TZD_HF a t2d:ExclusionRule ; t2d:ruleId "X-TZD-HF" ; t2d:order 17 ;
+    rdfs:label "Pioglitazone should not be used in heart failure" ;
+    t2d:reason "pioglitazone causes fluid retention and should not be used in heart failure" ;
+    t2d:when [ t2d:onFeature t2d:hf ; t2d:operator "eq" ; t2d:value true ] ;
+    t2d:excludes kb:TZD ;
+    t2d:source kb:ADA_SOC_2026_S9 ; t2d:recommendationNumber "text and table on thiazolidinedione safety" .
+
+# ============================================== system-level individuals
+kb:EOExplainSystem a eo:System , eo1:System ;
+    rdfs:label "EO-Explain decision-support prototype, version 1.0" ;
+    sio:SIO_000364 kb:Developer .                         # sio:has creator
+kb:Developer a eo:SystemDeveloper ;
+    rdfs:label "Gunescu Corneliu (author of this course project)" .
+kb:CurrentUser a eo:user ; rdfs:label "current user" .
+kb:TextModality a eo:ExplanationModality ; rdfs:label "natural-language text" .
+kb:Goal_Understanding a eo:ExplanationGoal ; rdfs:label "help the user understand and scrutinise the recommendation" .
+kb:RuleEngine a eo:KnowledgeBasedSystems ; rdfs:label "guideline rule engine (forward evaluation of the rules in this knowledge base)" .
+kb:SimilarCaseRetrieval a eo:ArtificialIntelligenceMethod ; rdfs:label "nearest-neighbour retrieval over prior cases (Gower distance)" .
+kb:CohortAggregation a eo:ArtificialIntelligenceMethod ; rdfs:label "descriptive statistics over the cohort (SPARQL aggregates)" .
+kb:ReasonSummariser a eo:ProvidingRationaleMethod ; rdfs:label "rule-based reason summariser (selects the decisive rules for one recommendation)" .

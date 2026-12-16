@@ -1,0 +1,151 @@
+id,type,question
+T001,case_based,"Have you seen other patients like this one, and what was prescribed for them?"
+T002,case_based,Which earlier cases in your records resemble this patient most closely?
+T003,case_based,Can you show me comparable patients who were started on the same medication?
+T004,case_based,To what other patients has this recommendation been applied before?
+T005,case_based,Are there precedents for giving this drug to someone with this profile?
+T006,case_based,What happened with previous patients who looked like this one?
+T007,case_based,Which past cases is this suggestion modelled on?
+T008,case_based,Give me examples of similar people who got this treatment.
+T009,case_based,Is there a patient in the cohort whose situation mirrors this one?
+T010,case_based,What prior cases are most representative of this recommendation?
+T011,contextual,Which aspects of this patient's personal circumstances shaped the suggestion?
+T012,contextual,Did the patient's financial situation play a part in this choice?
+T013,contextual,What broader information about her situation prompted this recommendation?
+T014,contextual,How did the fact that he lives alone affect what you proposed?
+T015,contextual,Was the patient's preference for tablets taken into account?
+T016,contextual,What is it about this particular patient's background that matters here?
+T017,contextual,Did anything about the clinic setting or the patient's lifestyle influence the result?
+T018,contextual,Which non-clinical factors were considered for this patient?
+T019,contextual,How does the patient's age and daily routine change the picture?
+T020,contextual,What contextual details beyond the lab values fed into this recommendation?
+T021,contrastive,Why an SGLT2 inhibitor rather than metformin?
+T022,contrastive,Why not just prescribe a sulfonylurea?
+T023,contrastive,Why this drug over the one I usually start with?
+T024,contrastive,What makes the GLP-1 receptor agonist a better pick than insulin here?
+T025,contrastive,Why was pioglitazone not chosen instead?
+T026,contrastive,Why did you prefer empagliflozin to a DPP-4 inhibitor?
+T027,contrastive,Why is metformin ranked below the SGLT2 inhibitor?
+T028,contrastive,I would have gone with glimepiride - why did the system choose differently?
+T029,contrastive,How come insulin wasn't selected instead of this?
+T030,contrastive,Why A and not B: semaglutide versus sitagliptin?
+T031,counterfactual,What if the patient's eGFR were 25?
+T032,counterfactual,Would the recommendation change if she did not have heart failure?
+T033,counterfactual,Suppose his HbA1c was 11% - what would you suggest then?
+T034,counterfactual,What would you recommend if the patient had established cardiovascular disease?
+T035,counterfactual,"If the BMI were below 25, would you still propose the same drug?"
+T036,counterfactual,How would the advice differ had there been a history of pancreatitis?
+T037,counterfactual,What if cost were not a concern for this patient?
+T038,counterfactual,Imagine the kidney function was normal; does the choice stay the same?
+T039,counterfactual,Would you still recommend this if the patient were 80 years old?
+T040,counterfactual,What happens to the recommendation if albuminuria is absent?
+T041,everyday,Can you explain in plain language why this makes sense?
+T042,everyday,What is a practical tip I should keep in mind when prescribing this medication?
+T043,everyday,"In simple terms, why is this drug a sensible choice?"
+T044,everyday,What do experienced clinicians usually watch out for with this medicine?
+T045,everyday,Explain it to me like I'm not a doctor.
+T046,everyday,Is there a rule of thumb for starting this treatment?
+T047,everyday,What everyday advice goes along with this prescription?
+T048,everyday,"Why does this option make sense, put simply?"
+T049,everyday,What common-sense reason is there for taking this pill?
+T050,everyday,Any clinical pearls about using this drug?
+T051,scientific,What studies support this recommendation?
+T052,scientific,Which clinical trials back the use of this drug in patients like this?
+T053,scientific,What is the biological basis for this recommendation?
+T054,scientific,Is there published evidence behind this choice?
+T055,scientific,How does this medication work at the physiological level?
+T056,scientific,What does the literature say about this drug for heart failure?
+T057,scientific,Which randomized trial showed a benefit for this class?
+T058,scientific,What is the mechanism of action that justifies this choice?
+T059,scientific,On what research is this guideline advice founded?
+T060,scientific,Can you cite the evidence for this treatment?
+T061,simulation_based,What would happen if this recommendation is followed?
+T062,simulation_based,Can you simulate how her HbA1c would evolve over the next six months on this drug?
+T063,simulation_based,Project the patient's kidney function over two years if we start this therapy.
+T064,simulation_based,What trajectory do you forecast for his weight if he takes this medication?
+T065,simulation_based,Run a simulation of the outcome with and without the treatment.
+T066,simulation_based,Model what the next year looks like if we go ahead with this plan.
+T067,simulation_based,What is the predicted course of the disease under this treatment?
+T068,simulation_based,"If we follow this advice, where will her blood sugar be in three months?"
+T069,simulation_based,Can you play out the scenario of adopting this recommendation?
+T070,simulation_based,What does the simulated future look like for this patient on this therapy?
+T071,statistical,What percentage of similar patients who received this treatment reached their HbA1c goal?
+T072,statistical,How many patients like this one were given this drug?
+T073,statistical,What is the likelihood that this therapy works for someone with this profile?
+T074,statistical,What proportion of comparable patients improved on this medication?
+T075,statistical,Give me the numbers: how often does this drug get recommended for such cases?
+T076,statistical,What are the odds of success with this treatment?
+T077,statistical,"Statistically, how do patients with this profile do on this drug?"
+T078,statistical,What share of the cohort was started on an SGLT2 inhibitor?
+T079,statistical,How frequent is it for patients like him to reach target on this drug?
+T080,statistical,What is the success rate among similar patients?
+T081,trace_based,What steps did the system take to arrive at this recommendation?
+T082,trace_based,"Walk me through the reasoning, step by step."
+T083,trace_based,"Which rules fired, and in what order?"
+T084,trace_based,How did the system get from the patient data to this result?
+T085,trace_based,Show me the chain of inference behind this suggestion.
+T086,trace_based,Can I see the decision path that led here?
+T087,trace_based,What was the sequence of checks performed for this patient?
+T088,trace_based,Trace the logic the system followed.
+T089,trace_based,How exactly was this recommendation computed?
+T090,trace_based,List every step of the reasoning process.
+T091,data,What patient data did the system use to make this decision?
+T092,data,Which inputs were taken into account?
+T093,data,What information about the patient does the system have?
+T094,data,Which lab values went into this recommendation?
+T095,data,What data is this recommendation built on?
+T096,data,Which fields of the patient record were read?
+T097,data,What data was used and how was it used in this decision?
+T098,data,Did the system look at the eGFR and the HbA1c?
+T099,data,What is the data behind this output?
+T100,data,Which variables from the chart were considered?
+T101,rationale,Why did the system recommend this drug?
+T102,rationale,What are the main reasons for this recommendation?
+T103,rationale,Why is this the suggested treatment?
+T104,rationale,What led you to propose this medication?
+T105,rationale,Give me the reasons behind this decision.
+T106,rationale,Why this recommendation?
+T107,rationale,What justifies the system's choice for this patient?
+T108,rationale,On what grounds was this drug suggested?
+T109,rationale,Why do you think this is the right treatment?
+T110,rationale,What was the reasoning that drove this decision?
+T111,safety_performance,How reliable is this system?
+T112,safety_performance,How accurate are its recommendations?
+T113,safety_performance,Has this tool been validated?
+T114,safety_performance,What steps were taken to ensure the robustness of the system?
+T115,safety_performance,How was the system tested before use?
+T116,safety_performance,How often is the system wrong?
+T117,safety_performance,Can I trust the output of this system? What is its track record?
+T118,safety_performance,What were the plans for the system's development and quality assurance?
+T119,safety_performance,Is this software safe to rely on in clinical practice?
+T120,safety_performance,What is the error rate of this decision support tool?
+T121,impact,What is the impact of this recommendation on the patient?
+T122,impact,What side effects should the patient expect?
+T123,impact,What are the consequences of taking this drug?
+T124,impact,How will this treatment affect her daily life?
+T125,impact,What are the risks and benefits of this medication for him?
+T126,impact,What does this recommendation mean for the patient?
+T127,impact,Will this drug cause weight gain or hypoglycemia?
+T128,impact,What downsides come with this therapy?
+T129,impact,"What effects, good and bad, does this treatment have?"
+T130,impact,How might this decision affect the patient in the long run?
+T131,fairness,Is this recommendation biased in any way?
+T132,fairness,Does the system treat men and women equally?
+T133,fairness,Would a patient of a different ethnicity get the same advice?
+T134,fairness,Is there a bias consequence of this system recommendation?
+T135,fairness,Does the tool disadvantage older patients?
+T136,fairness,Has the system been checked for discrimination?
+T137,fairness,Is the recommendation fair to patients with low income?
+T138,fairness,Are some patient groups systematically treated differently by this system?
+T139,fairness,Could the data the system relies on be skewed towards certain populations?
+T140,fairness,Is the system equitable across demographic groups?
+T141,responsibility,Who is responsible for this recommendation?
+T142,responsibility,Who developed this system?
+T143,responsibility,Whom do I contact for a human review of this decision?
+T144,responsibility,Who is accountable if the recommendation turns out to be wrong?
+T145,responsibility,Who maintains the knowledge base behind this tool?
+T146,responsibility,Who is involved in the development and management of the system?
+T147,responsibility,Who has the final say on this treatment decision?
+T148,responsibility,Who can I complain to about this output?
+T149,responsibility,Which person or team stands behind this software?
+T150,responsibility,Who signs off on the rules used here?

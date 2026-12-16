@@ -1,0 +1,6 @@
+# EO-Explain - Python 3.10 or newer (developed and tested on 3.13)
+rdflib>=7.0        # RDF graph, SPARQL
+owlrl>=7.0         # OWL 2 RL reasoner (reference reasoner)
+Flask>=3.0         # web application
+matplotlib>=3.8    # figures of the experiments
+pytest>=8.0        # test suite

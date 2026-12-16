@@ -1,0 +1,91 @@
+id,type,question
+D001,case_based,Which previous patients were similar to this one?
+D002,case_based,Show me past cases comparable to this patient.
+D003,case_based,What did similar patients receive?
+D004,case_based,Are there other cases like this in the records?
+D005,case_based,What instances from past patients are indicative for this recommendation?
+D006,case_based,Has this recommendation been used for patients like this before?
+D007,contextual,What about the patient's situation influenced this recommendation?
+D008,contextual,Did the patient's preferences affect the choice?
+D009,contextual,Was the cost of the medication considered for this patient?
+D010,contextual,What contextual factors were taken into account?
+D011,contextual,How did the patient's living circumstances matter?
+D012,contextual,Which personal circumstances of the patient played a role?
+D013,contrastive,Why this drug and not metformin?
+D014,contrastive,Why not a GLP-1 receptor agonist?
+D015,contrastive,Why was an SGLT2 inhibitor chosen instead of a sulfonylurea?
+D016,contrastive,Why did the system rank this drug above insulin?
+D017,contrastive,Why is this better than a DPP-4 inhibitor?
+D018,contrastive,Why wasn't pioglitazone recommended?
+D019,counterfactual,What if the patient had heart failure?
+D020,counterfactual,What if the eGFR was below 30?
+D021,counterfactual,Would the recommendation be different if the patient were obese?
+D022,counterfactual,"Suppose the patient had no cardiovascular disease, what then?"
+D023,counterfactual,"If the HbA1c were higher, what would the system recommend?"
+D024,counterfactual,What would change if the patient preferred tablets?
+D025,everyday,Explain this in simple terms.
+D026,everyday,What is a useful tip when prescribing this drug?
+D027,everyday,Why does this make sense in everyday practice?
+D028,everyday,Give me a practical rule of thumb for this medicine.
+D029,everyday,How would you explain this to a patient in plain words?
+D030,everyday,What should I keep in mind when starting this medication?
+D031,scientific,What evidence supports this recommendation?
+D032,scientific,Which trials showed that this drug is beneficial?
+D033,scientific,What is the mechanism of action of this drug?
+D034,scientific,What does the research say about this treatment?
+D035,scientific,Is there a scientific basis for this choice?
+D036,scientific,What studies is this guideline recommendation based on?
+D037,simulation_based,Simulate what happens if the patient follows this recommendation.
+D038,simulation_based,What is the projected outcome over the next year on this drug?
+D039,simulation_based,Can you model the patient's future HbA1c on this therapy?
+D040,simulation_based,Forecast how the patient will do if we follow this plan.
+D041,simulation_based,What would the patient's course look like if this advice is followed?
+D042,simulation_based,Predict the outcome of following this recommendation.
+D043,statistical,What percentage of similar patients received this drug?
+D044,statistical,How many comparable patients reached their target?
+D045,statistical,What is the probability of success for this treatment?
+D046,statistical,What proportion of patients like this improved?
+D047,statistical,What are the numbers for similar patients on this medication?
+D048,statistical,How likely is it that this treatment works?
+D049,trace_based,How did the system arrive at this recommendation?
+D050,trace_based,What steps were taken to generate this recommendation?
+D051,trace_based,Which rules were applied?
+D052,trace_based,Show me the reasoning steps.
+D053,trace_based,Walk me through how this was derived.
+D054,trace_based,What was the order of the checks the system performed?
+D055,data,What data did the system use?
+D056,data,Which patient information was used for this decision?
+D057,data,What inputs does this recommendation depend on?
+D058,data,Which values from the record were used?
+D059,data,What is the data and how was it used in this decision?
+D060,data,What does the system know about this patient?
+D061,rationale,Why was this drug recommended?
+D062,rationale,What are the reasons for this recommendation?
+D063,rationale,Why did you suggest this treatment?
+D064,rationale,What is the justification for this choice?
+D065,rationale,Why is this recommended for this patient?
+D066,rationale,What drove this decision?
+D067,safety_performance,How reliable are the recommendations of this system?
+D068,safety_performance,How was the system validated?
+D069,safety_performance,What is the accuracy of this tool?
+D070,safety_performance,What was done to ensure the system is robust?
+D071,safety_performance,How well does the system perform?
+D072,safety_performance,Has the system been tested?
+D073,impact,What is the impact of this recommendation?
+D074,impact,What are the side effects of this drug?
+D075,impact,What are the consequences for the patient?
+D076,impact,How will this affect the patient?
+D077,impact,What are the benefits and risks of this treatment?
+D078,impact,What does taking this drug mean for the patient's daily life?
+D079,fairness,Is the system biased?
+D080,fairness,Is this recommendation fair?
+D081,fairness,Does the system treat all patient groups equally?
+D082,fairness,Could there be bias in this recommendation?
+D083,fairness,Would the advice be the same regardless of gender?
+D084,fairness,Does the system discriminate against certain patients?
+D085,responsibility,Who is responsible for this system?
+D086,responsibility,Who developed the tool?
+D087,responsibility,Who should I contact for a human review?
+D088,responsibility,Who is accountable for this recommendation?
+D089,responsibility,Who maintains the system?
+D090,responsibility,Who is in charge of this decision support tool?

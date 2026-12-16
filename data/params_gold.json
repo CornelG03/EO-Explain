@@ -1,0 +1,23 @@
+{
+  "_comment": "Expected question parameters for the contrastive (T021-T030) and counterfactual (T031-T040) test questions. Drug classes are order-insensitive sets of codes; what-if changes map a feature to a condition on the parsed value.",
+  "T021": {"drugs": ["SGLT2I", "MET"]},
+  "T022": {"drugs": ["SU"]},
+  "T023": {"drugs": []},
+  "T024": {"drugs": ["GLP1RA", "INS"]},
+  "T025": {"drugs": ["TZD"]},
+  "T026": {"drugs": ["SGLT2I", "DPP4I"]},
+  "T027": {"drugs": ["MET", "SGLT2I"]},
+  "T028": {"drugs": ["SU"]},
+  "T029": {"drugs": ["INS"]},
+  "T030": {"drugs": ["GLP1RA", "DPP4I"]},
+  "T031": {"changes": {"egfr": {"eq": 25}}},
+  "T032": {"changes": {"hf": {"eq": false}}},
+  "T033": {"changes": {"a1c": {"eq": 11}}},
+  "T034": {"changes": {"ascvd": {"eq": true}}},
+  "T035": {"changes": {"bmi": {"lt": 25}}},
+  "T036": {"changes": {"pancreatitisHistory": {"eq": true}}},
+  "T037": {"changes": {"costSensitive": {"eq": false}}},
+  "T038": {"changes": {"egfr": {"ge": 60}}},
+  "T039": {"changes": {"age": {"eq": 80}}},
+  "T040": {"changes": {"albuminuria": {"eq": false}}}
+}

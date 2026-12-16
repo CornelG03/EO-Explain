@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EO-Explain</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="masthead">
+  <div class="brand">
+    <h1>EO-Explain</h1>
+    <p>Explanations for a diabetes decision-support prototype, structured by the Explanation Ontology</p>
+  </div>
+  <nav class="tabs" role="tablist" aria-label="Views">
+    <button role="tab" data-view="explain" aria-selected="true">Explain</button>
+    <button role="tab" data-view="ontology" aria-selected="false">Explanation types</button>
+    <button role="tab" data-view="cq" aria-selected="false">Competency questions</button>
+    <button role="tab" data-view="coverage" aria-selected="false">Coverage</button>
+    <button role="tab" data-view="experiments" aria-selected="false">Experiments</button>
+  </nav>
+</header>
+
+<p class="disclaimer">Course prototype with synthetic patients and a simplified rule base. Not for clinical use.</p>
+
+<main>
+  <section id="view-explain" class="view">
+    <aside class="chart" aria-label="Patient">
+      <label for="patient-select">Patient</label>
+      <select id="patient-select"></select>
+      <p id="vignette" class="vignette"></p>
+      <h2>What the system recommends</h2>
+      <div id="recommendation"></div>
+      <h2>Record</h2>
+      <table id="features" class="kv"></table>
+    </aside>
+
+    <div class="workspace">
+      <form id="ask-form" class="ask" autocomplete="off">
+        <label for="question">Ask about this recommendation</label>
+        <div class="ask-row">
+          <input id="question" type="text" maxlength="500" placeholder="Why not a sulfonylurea?">
+          <button type="submit" class="primary">Ask</button>
+        </div>
+        <div class="ask-options">
+          <label>Question is classified by
+            <select id="strategy"></select>
+          </label>
+          <label id="verbaliser-label" hidden>
+            <input type="checkbox" id="use-llm"> Let the language model reword the answer
+          </label>
+          <span id="llm-status" class="muted"></span>
+        </div>
+        <div id="suggestions" class="suggestions" aria-label="Suggested questions"></div>
+      </form>
+      <p id="ask-error" class="error" role="alert" hidden></p>
+      <div id="thread" class="thread" aria-live="polite">
+        <p class="empty">Pick a suggested question or type your own. Each answer shows which explanation type the
+          question was mapped to, what knowledge the answer was built from, and whether the ontology agrees.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="view-ontology" class="view" hidden>
+    <div class="prose">
+      <h2>The fifteen explanation types of the Explanation Ontology</h2>
+      <p>Everything on this page is read from the ontology file (EO 3.0.0) at run time: labels, definitions, example
+        questions and the sufficiency conditions an explanation must satisfy to be classified as that type.</p>
+    </div>
+    <div id="types"></div>
+  </section>
+
+  <section id="view-cq" class="view" hidden>
+    <div class="prose">
+      <h2>Competency questions</h2>
+      <p>Questions a system designer asks of the ontology and of this system's knowledge graph, answered with SPARQL.
+        CQ1 to CQ5 come from the Explanation Ontology papers; A1 to A5 are about this application.</p>
+    </div>
+    <div class="cq-layout">
+      <ul id="cq-list" class="cq-list"></ul>
+      <div id="cq-result" class="cq-result"><p class="empty">Choose a question to run its query.</p></div>
+    </div>
+    <div class="prose">
+      <h2>Your own query</h2>
+      <p>Read-only SPARQL (SELECT or ASK) over the whole graph. Prefixes eo:, eo1:, ep:, sio:, prov:, t2d:, kb:, run:,
+        rdfs:, owl: and skos: are predefined.</p>
+    </div>
+    <form id="sparql-form">
+      <textarea id="sparql" rows="7" spellcheck="false">SELECT ?explanation ?type WHERE {
+  GRAPH &lt;http://example.org/eo-explain/graph/inferred&gt; { ?explanation a ?type }
+} LIMIT 25</textarea>
+      <button type="submit" class="primary">Run query</button>
+    </form>
+    <div id="sparql-result"></div>
+  </section>
+
+  <section id="view-coverage" class="view" hidden>
+    <div class="prose">
+      <h2>Which user needs does the system cover?</h2>
+      <p>Every question asked in this session is stored in the knowledge graph with the explanation type it needs.
+        The table is computed with SPARQL: a need is covered when an explanation addresses the question.</p>
+    </div>
+    <div id="coverage"></div>
+    <p><a class="button" href="/api/export">Download this session as Turtle</a></p>
+  </section>
+
+  <section id="view-experiments" class="view" hidden>
+    <div class="prose">
+      <h2>Experiments</h2>
+      <p>Results written by <code>python experiments/run_experiments.py</code>.</p>
+    </div>
+    <div id="experiments"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Built on the Explanation Ontology (Chari et al., 2020 and 2024; Apache-2.0) and SIO (CC BY 4.0).
+    Knowledge graph: <span id="triple-count"></span>.</p>
+</footer>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>
